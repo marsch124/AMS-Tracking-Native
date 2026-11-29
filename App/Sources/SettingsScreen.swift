@@ -264,7 +264,7 @@ struct ReminderRow: View {
     }
 
     private var note: String {
-        if store.device.reminderOn { return "Every day at \(store.device.reminderTime) — also when the app is closed." }
+        if store.device.reminderOn { return "Every day at \(store.device.reminderTime) when something is still open — also when the app is closed." }
         if store.device.lostPermission { return "Off — notifications were turned off for Tracking in Settings." }
         return "Pick the time, then switch it on."
     }

@@ -13,6 +13,15 @@ enum PictureArgs {
         }
         if let s = value("-section"), let section = AppSection(rawValue: s) { nav.open(section) }
         if let h = value("-habit") { nav.open(habit: h) }
+        // A Home Screen menu tap, as if it came from the icon (2.1): "next", "add", "lastWeek", "today".
+        if let q = value("-quick") {
+            #if os(iOS)
+            let plan = QuickActions.plan(Store.shared.data)
+            let type = q == "next" ? plan.first { $0.type.hasPrefix(QuickActions.nextPrefix) }?.type
+                : ["add": QuickActions.addItem, "lastWeek": QuickActions.lastWeekItem, "today": QuickActions.todayItem][q]
+            if let type { QuickActions.handle(type) }
+            #endif
+        }
         switch value("-sheet") {
         case "add": nav.sheet = .addHabit(prefill: nil)
         case "settings": nav.sheet = .settings

@@ -240,4 +240,25 @@ final class ActionTests: XCTestCase {
         XCTAssertEqual(store.data.liveHabits.map(\.id), ["web"])
         XCTAssertNotNil(store.data.habits.first { $0.id == "mine" }?.deletedAt)
     }
+
+    // MARK: Home Screen icon menu (2.1)
+
+    @MainActor
+    func testIconMenuShowsFastingNextOpenAddAndLastWeek() {
+        let day = DayKey.date(DayKey.today())!
+        var data = TrackingData()
+        XCTAssertEqual(QuickActions.plan(data, day: day).map(\.type), [QuickActions.addItem, QuickActions.lastWeekItem])
+        var read = Habit(name: "Read", createdAt: DayKey.add(DayKey.today(), days: -5))
+        let walk = Habit(name: "Walk", createdAt: DayKey.add(DayKey.today(), days: -5))
+        let fast = Habit(name: "IF", type: .timer, goalHours: 16)
+        data.habits = [read, walk, fast]
+        let plan = QuickActions.plan(data, day: day)
+        XCTAssertEqual(plan.map(\.type), [QuickActions.startItem, QuickActions.nextPrefix + read.id, QuickActions.addItem, QuickActions.lastWeekItem])
+        XCTAssertEqual(plan[1].title, "Next: Read")
+        XCTAssertEqual(plan[1].subtitle, "3 still open today")
+        read.done[DayKey.today()] = .all
+        data.habits = [read]
+        XCTAssertEqual(QuickActions.plan(data, day: day)[0].type, QuickActions.todayItem)   // all done today
+        XCTAssertEqual(QuickActions.plan(data, day: day)[0].subtitle, "All done today")
+    }
 }

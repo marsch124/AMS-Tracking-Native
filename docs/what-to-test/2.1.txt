@@ -1,0 +1,17 @@
+Tracking 2.1 grows the Home Screen icon menu.
+
+Please try these:
+
+1. Press and hold the Tracking icon (iPhone or iPad). You should see up to four entries:
+- Start Fasting (moon) or Stop Fasting (fork and knife, "Since 20:13"). It changes the fast at once.
+- Next: your first habit still open today, with "3 still open today". A tap opens that habit's page.
+- Add Habit (plus). Opens the new-habit form. Nothing is made until Save.
+- Last Week (light bulb). Opens the Last week page.
+
+2. Tick a habit, then leave the app and press and hold the icon again. The "still open" number should be one less, and the next habit may have changed.
+
+3. Tick everything for today. The second entry should read "Today - All done today" and open Today.
+
+4. Words fixed: How it works (Send last week's report opens the Last week page) and Settings (reminder: "Every day at 20:00 when something is still open").
+
+Please tell me about: an entry that is missing, wrong, or opens the wrong page; anything you cannot tell the meaning of.

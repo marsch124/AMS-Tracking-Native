@@ -64,7 +64,12 @@ Update check and Update button (TestFlight brings versions); the "back up" remin
 All three change the data **directly** through `Store`/`Actions` (`applyFastAction`) — no pending queue and no waiting for the app to open. They act on the first non-archived start/stop habit.
 
 - **App Intents** `StartFastingIntent`, `StopFastingIntent` and `AppShortcuts` phrases: "Start fasting in Tracking", "Start a fast in Tracking", "Start my fast in Tracking", "Start fasting with Tracking", "Tracking start fasting"; "Stop fasting in Tracking", "End my fast in Tracking", "Stop my fast in Tracking", "Stop fasting with Tracking", "Tracking stop fasting". Siri answers out loud without opening the app: "Fast started at 20:13. Goal 16 h, until 12:13." / "Fast ended after 16 h 5 min. Goal of 16 h met." / "You are already fasting, since 20:13." / "No fast is running." / "Open Tracking once, then try again." (no data yet). Also in Shortcuts and Spotlight; also on the Mac.
-- **Home Screen icon menu** (iPhone, iPad): one entry that fits now — **Start Fasting** (moon, asset `QuickStart`) or **Stop Fasting** (fork and knife, asset `QuickStop`) with the subtitle "Since HH:MM". Refreshed after every change (`SideEffects.refresh`).
+- **Home Screen icon menu** (iPhone, iPad; since 2.1): up to four dynamic quick actions, in this order.
+  1. **Start Fasting** (moon, asset `QuickStart`, id `ams.fast.start`) when no fast runs, or **Stop Fasting** (fork and knife, asset `QuickStop`, id `ams.fast.stop`) with the subtitle "Since HH:MM" while one runs. Only when a start/stop habit exists. Acts at once through `applyFastAction`, like Siri.
+  2. **Next: <habit name>** (check mark, asset `QuickNext`, id `ams.open.next:<habitId>`), subtitle "N still open today" or "The last one open today". The habit is the first in the Today order that is scheduled today, neither done nor skipped, and not a running fast. Opens that habit's page. When nothing is open it reads **Today** with the subtitle "All done today", id `ams.open.today`, and opens Today. Not shown when there are no habits.
+  3. **Add Habit** (plus, asset `QuickAdd`, id `ams.add`): opens the new-habit form; nothing is created until Save.
+  4. **Last Week** (light bulb, asset `QuickWeek`, id `ams.open.lastWeek`): opens the Last week page.
+  Only the fasting entries change data; entries 2 to 4 only navigate. The list is rebuilt by `SideEffects.refresh` (after every change) and when the app goes to the background. The plan (which entries, titles, subtitles, ids, order) comes from the pure function `QuickActions.plan(_:)`, which is unit-tested; the shortcut items are made from that plan.
 - Same message and Undo bar as tapping the card when the app is open.
 
 ## 5. Reminder and badge (per device)

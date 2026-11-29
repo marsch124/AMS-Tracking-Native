@@ -168,6 +168,11 @@ enum SignList {
             SignRow(name: "Moon (icon menu)", meaning: "“Start Fasting”: no fast is running.", mark: icon("moon", Ink.accent)),
             SignRow(name: "Fork and knife (icon menu)", meaning: "“Stop Fasting”: a fast is running; the line under it says since when.", mark: forkAndKnife()),
         ]),
+        SignGroup(title: "Home Screen icon menu", rows: [
+            SignRow(name: "Check mark (icon menu)", meaning: "“Next: …” — the next habit still open today. It opens that habit's page.", mark: icon("check", Ink.accent)),
+            SignRow(name: "Plus (icon menu)", meaning: "“Add Habit” — add a new habit. Same plus as on Today.", mark: icon("plus", Ink.accent)),
+            SignRow(name: "Light bulb (icon menu)", meaning: "“Last Week” — the written look back. Same bulb as Last week and Last month.", mark: icon("bulb", Ink.accent)),
+        ]),
         SignGroup(title: "iPad and Mac sidebar", rows: [
             SignRow(name: "Grid", meaning: "Today — your habit cards.", mark: icon("grid", Ink.accent)),
             SignRow(name: "Chart", meaning: "Stats — streaks, months and achievements.", mark: icon("chart", Ink.accent)),
@@ -220,7 +225,13 @@ enum GuideContent {
         ]),
         GuideTopic(id: "siri", icon: "play", title: "Siri, Shortcuts and the icon menu", items: [
             GuideItem(lead: "Which habit", text: "all of these act on your first fasting habit (the first start and stop habit in the list that is not archived)."),
-            GuideItem(lead: "Press and hold the icon", text: "on iPhone and iPad the Home Screen menu shows one fasting entry, the one that fits right now: Start Fasting (a small moon) when no fast runs, or Stop Fasting (a small fork and knife) with the line “Since 20:13” while one runs. Tapping it changes the fast directly — at that moment, with no waiting until the app opens."),
+            GuideItem(lead: "Press and hold the icon", text: "on iPhone and iPad the Home Screen menu shows up to four entries. It is renewed after every change and when you leave the app."),
+            GuideItem(lead: "Start Fasting / Stop Fasting", text: "only if you have a fasting habit. A small moon means Start Fasting; a fork and knife means Stop Fasting, with the line “Since 20:13”. A tap changes the fast at once."),
+            GuideItem(lead: "Next: a habit", text: "a check mark. The name is the first habit still open today, and the line under it says how many are open (“3 still open today”, or “The last one open today”). A tap opens that habit's page. Fasts that are running are skipped."),
+            GuideItem(lead: "When all is done", text: "the entry reads “Today” with “All done today” and opens Today. With no habits at all, it is not shown."),
+            GuideItem(lead: "Add Habit", text: "a plus. It opens the new-habit form. Nothing is made until you tap Save."),
+            GuideItem(lead: "Last Week", text: "a light bulb. It opens the Last week page."),
+            GuideItem(lead: "What acts at once", text: "only the two fasting entries. The other three just open a page."),
             GuideItem(lead: "Siri", text: "nothing to set up. Say “Hey Siri, start fasting in Tracking” or “stop fasting in Tracking” (“start a fast in Tracking” and “end my fast in Tracking” work too). Siri changes your data directly and answers out loud without opening the app, for example “Fast started at 20:13. Goal 16 h, until 12:13.” or “Fast ended after 16 h 5 min. Goal of 16 h met.” Start while a fast runs: “You are already fasting, since 20:13.” Stop with none running: “No fast is running.”"),
             GuideItem(lead: "Shortcuts and Spotlight", text: "Start Fasting and Stop Fasting appear by themselves in the Shortcuts app under Tracking — put them in your own shortcuts, on the Action button, or find them in Spotlight. To say only “Hey Siri, start fasting”, add the Tracking action in Shortcuts and name the shortcut “Start Fasting” (the same for Stop Fasting)."),
             GuideItem(lead: "On the Mac", text: "Siri and Shortcuts work too, with the same two actions."),
@@ -242,7 +253,7 @@ enum GuideContent {
             GuideItem(lead: "Last month", text: "the same idea for the month: a chart of the ticks in each week of it, then each habit's figure and its change on the month before."),
             GuideItem(lead: "How the notes are worked out", text: "there is no intelligence behind them and nothing is sent anywhere: the app does arithmetic on what is already on your devices and picks the sentences that fit. Every note names the figure it came from, and thresholds are set high on purpose: most notes need several weeks before they speak. It never calls a weekly target's rest days a slip, and never tells the same story twice about one habit."),
             GuideItem(lead: "Habit suggestions", text: "three at a time, rotating each week; anything close to something you already track is left out. Add this habit opens the new-habit sheet with the name, icon and target filled in — nothing is created until you press Save."),
-            GuideItem(lead: "Sending the report", text: "Settings, Send last week's report does the picture whenever you want it. On iPhone and iPad it opens the share sheet; on the Mac it saves as a PNG."),
+            GuideItem(lead: "Sending the report", text: "Settings, Send last week's report opens the Last week page. There, Send the week as a picture hands the drawn report to the share sheet on iPhone and iPad; on the Mac it saves as a PNG."),
         ]),
         GuideTopic(id: "stats", icon: "chart", title: "Stats, milestones and aspirations", items: [
             GuideItem(lead: "Stats", text: "an overview of all habits: current and best streak, this month vs last month, and the last 30 days as a pixel strip per habit. When your current streak comes within 3 days (1 week for weekly habits) of your best, the card adds a line like “2 days to your record”. A fasting habit with at least five recorded fasts also gets a rhythm card: usual start time, strongest weekday, average fast, and a Mon–Sun chart of average hours per weekday."),

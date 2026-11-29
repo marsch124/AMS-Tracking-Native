@@ -121,12 +121,46 @@ struct RootView: View {
         .tint(Ink.accent)
         .onChange(of: phase) { _, p in
             if p == .active { store.syncNow(); applyPendingQuickAction() }
-            if p == .background { store.saveNow() }
+            if p == .background {
+                store.saveNow()
+                #if os(iOS)
+                QuickActions.refresh(store.data)   // "Next: …" stays right across midnight
+                #endif
+            }
+        }
+        .onReceive(QuickNav.shared.$request) { r in
+            guard let r else { return }
+            QuickNav.shared.request = nil
+            openFromMenu(r)
         }
         .onAppear {
             applyPendingQuickAction()
             QuickActions.takeShellSteps()
             DispatchQueue.main.async { PictureArgs.apply(nav) }
+        }
+    }
+
+    /// The icon menu's page-opening entries (2.1).
+    private func openFromMenu(_ type: String) {
+        if type == QuickActions.addItem {
+            if case .addHabit? = nav.sheet { return }
+            if nav.sheet != nil {
+                nav.sheet = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { nav.sheet = .addHabit(prefill: nil) }
+            } else { nav.sheet = .addHabit(prefill: nil) }
+            return
+        }
+        nav.sheet = nil
+        if !nav.wide { nav.path = [] }
+        if type.hasPrefix(QuickActions.nextPrefix) {
+            let id = String(type.dropFirst(QuickActions.nextPrefix.count))
+            guard store.data.habit(id) != nil else { return }
+            if nav.wide { nav.section = .today }
+            nav.open(habit: id)
+        } else if type == QuickActions.lastWeekItem {
+            nav.open(.lastWeek)
+        } else if type == QuickActions.todayItem {
+            if nav.wide { nav.section = .today }
         }
     }
 

@@ -111,24 +111,49 @@ struct TrackingShortcuts: AppShortcutsProvider {
 enum QuickActions {
     static let startItem = "ams.fast.start"
     static let stopItem = "ams.fast.stop"
+    static let nextPrefix = "ams.open.next:"
+    static let todayItem = "ams.open.today"
+    static let addItem = "ams.add"
+    static let lastWeekItem = "ams.open.lastWeek"
     /// A tap on the menu item that launched the app, applied once the window is there.
     @MainActor static var pending: String?
+
+    /// One entry of the icon menu (2.1): what it says, its picture (asset name) and what a tap does.
+    struct Entry: Equatable { let type: String; let title: String; let subtitle: String?; let icon: String }
+
+    /// The menu as it fits right now, top first (iOS shows at most four):
+    /// fasting · next open habit (or "All done today") · Add Habit · Last Week.
+    @MainActor
+    static func plan(_ data: TrackingData, day: Date = DayKey.now) -> [Entry] {
+        var out: [Entry] = []
+        if let h = data.fastingHabit {
+            if let a = h.activeSession {
+                out.append(Entry(type: stopItem, title: "Stop Fasting", subtitle: "Since \(Fmt.clock(ms: a.s))", icon: "QuickStop"))
+            } else {
+                out.append(Entry(type: startItem, title: "Start Fasting", subtitle: nil, icon: "QuickStart"))
+            }
+        }
+        if !data.activeHabits.isEmpty {
+            let open = SideEffects.openToday(data, day: day)
+            if let first = open.first {
+                let line = open.count == 1 ? "The last one open today" : "\(open.count) still open today"
+                out.append(Entry(type: nextPrefix + first.id, title: "Next: \(first.name)", subtitle: line, icon: "QuickNext"))
+            } else {
+                out.append(Entry(type: todayItem, title: "Today", subtitle: "All done today", icon: "QuickNext"))
+            }
+        }
+        out.append(Entry(type: addItem, title: "Add Habit", subtitle: nil, icon: "QuickAdd"))
+        out.append(Entry(type: lastWeekItem, title: "Last Week", subtitle: nil, icon: "QuickWeek"))
+        return out
+    }
 
     #if os(iOS)
     @MainActor
     static func refresh(_ data: TrackingData) {
-        let items: [UIApplicationShortcutItem]
-        if let h = data.fastingHabit {
-            if let a = h.activeSession {
-                items = [UIApplicationShortcutItem(type: stopItem, localizedTitle: "Stop Fasting",
-                                                   localizedSubtitle: "Since \(Fmt.clock(ms: a.s))",
-                                                   icon: UIApplicationShortcutIcon(templateImageName: "QuickStop"), userInfo: nil)]
-            } else {
-                items = [UIApplicationShortcutItem(type: startItem, localizedTitle: "Start Fasting", localizedSubtitle: nil,
-                                                   icon: UIApplicationShortcutIcon(templateImageName: "QuickStart"), userInfo: nil)]
-            }
-        } else { items = [] }
-        UIApplication.shared.shortcutItems = items
+        UIApplication.shared.shortcutItems = plan(data).map {
+            UIApplicationShortcutItem(type: $0.type, localizedTitle: $0.title, localizedSubtitle: $0.subtitle,
+                                      icon: UIApplicationShortcutIcon(templateImageName: $0.icon), userInfo: nil)
+        }
     }
     #endif
 
@@ -137,7 +162,7 @@ enum QuickActions {
         switch type {
         case startItem: Store.shared.applyFastAction("start", at: nil, source: "menu")
         case stopItem: Store.shared.applyFastAction("stop", at: nil, source: "menu")
-        default: break
+        default: QuickNav.shared.request = type   // the page-opening entries: RootView moves there
         }
     }
 
@@ -151,6 +176,13 @@ enum QuickActions {
         UserDefaults.standard.removeObject(forKey: key)
         for s in steps.sorted(by: { $0.t < $1.t }) { Store.shared.applyFastAction(s.a, at: s.t, source: s.src) }
     }
+}
+
+/// Hands a page-opening menu tap to RootView, which owns the navigation.
+@MainActor
+final class QuickNav: ObservableObject {
+    static let shared = QuickNav()
+    @Published var request: String?
 }
 
 #if os(iOS)

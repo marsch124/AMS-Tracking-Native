@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.0"]
+    @State private var open: Set<String> = ["2.1"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.0" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.1" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,22 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native] + web
+    static let all: [Release] = [native21, native] + web
+
+    static let native21 = Release(version: "2.1", date: "29 Nov 2026",
+        tagline: "The Home Screen icon menu now has up to four entries, and a few wrong words are fixed.",
+        bullets: [
+        "Press and hold the Tracking icon (iPhone and iPad): before, the menu had one entry, Start Fasting or Stop Fasting. Now it has up to four. The menu is renewed after every change and whenever you leave the app, so it is always up to date.",
+        "Start Fasting (moon) or Stop Fasting (fork and knife, with “Since 20:13”) — unchanged. It shows only when you have a fasting habit, and it still changes the fast at once.",
+        "New: “Next: …” with a check mark. It names the first habit still open today, in the order of your Today page, and the line under it says “3 still open today” (or “The last one open today”). A tap opens that habit's page. Habits not scheduled today, habits done or skipped, and a fast that is running are left out.",
+        "When everything is done today, the entry reads “Today” with “All done today” and opens Today. With no habits at all, the entry is not shown.",
+        "New: “Add Habit” with a plus. It opens the new-habit form. Nothing is made until you tap Save.",
+        "New: “Last Week” with a light bulb. It opens the Last week page.",
+        "The three new entries only open a page. Only the two fasting entries change anything.",
+        "Fixed wording in How it works: “Send last week's report” does not open the share sheet. It opens the Last week page, and the share sheet comes from the button there. The guide now says so.",
+        "Fixed wording in Settings: the reminder row said “Every day at 20:00”. Days with nothing open get no reminder, so it now says “Every day at 20:00 when something is still open”.",
+        "How it works: the topic “Siri, Shortcuts and the icon menu” describes all four entries in short lines. Signs in this app has a new group, Home Screen icon menu, with the check mark, the plus and the light bulb. Each keeps its one meaning: plus adds, the bulb is the look back.",
+        ])
 
     static let native = Release(version: "2.0", date: "26 Nov 2026",
         tagline: "Tracking is now a real app — for iPhone, iPad and Mac, kept in step by iCloud.",
