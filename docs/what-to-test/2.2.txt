@@ -1,0 +1,23 @@
+Tracking 2.2 adds Yesterday mode to Today.
+
+Please try these:
+
+1. Open Today. At the top there is a small button "Yesterday". If yesterday still has open habits it reads "Yesterday · 2 open" in purple; otherwise "Yesterday" in grey.
+
+2. Tap it. A purple band says "Filling in yesterday" with the date, and a white button "Back to today". The cards have a thin purple outline.
+
+3. In this mode, tap a round button: yesterday is ticked (not today). Tap again: it is undone. Try part words (Medit | Brea | Cold), swipe right (done), swipe left (skip day) and the note dot. Each shows a message like "Yesterday marked done" with Undo.
+
+4. On a fasting card, the round button should open "Record a fast" for yesterday.
+
+5. Press and hold a circle: nothing extra should happen in this mode. No streak celebration should appear.
+
+6. Finish the last open habit of yesterday. The page should go back to today by itself and say "Yesterday is complete".
+
+7. Go into Yesterday mode, leave the app, come back: you should be on today.
+
+8. In normal mode, press and hold a circle: yesterday is marked done, as before.
+
+9. Mac: same button and band. Right-click a card in this mode: "Done yesterday" and "Skip yesterday".
+
+Please tell me about: a tap that changed today instead of yesterday; a colour or word you cannot tell the meaning of.

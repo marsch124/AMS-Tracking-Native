@@ -134,6 +134,9 @@ private func tick() -> AnyView {
 private func forkAndKnife() -> AnyView {
     AnyView(Image("QuickStop").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20).foregroundStyle(Ink.text))
 }
+private func yesterdayBand() -> AnyView {
+    AnyView(RoundedRectangle(cornerRadius: 6).fill(Ink.yesterday).frame(width: 34, height: 14))
+}
 private func dropOutline() -> AnyView {
     AnyView(RoundedRectangle(cornerRadius: 6).strokeBorder(Ink.accent, lineWidth: 2.5).frame(width: 34, height: 20))
 }
@@ -148,6 +151,7 @@ enum SignList {
             SignRow(name: "Skip day (hollow, dashed outline)", meaning: "an excused day. It neither breaks nor extends a streak. In the fasting calendar it is a dashed circle with a dash (–).", mark: dot(Ink.accent, filled: false, dashed: true)),
             SignRow(name: "Small dot next to a name", meaning: "today has a note. Tap it to read it. In the calendar, a small dot under a day also means a note.", mark: dot(Ink.accent, size: 8)),
             SignRow(name: "Pencil", meaning: "edit a habit, or turn on note mode in the calendar.", mark: icon("pencil")),
+            SignRow(name: "Purple band and outline", meaning: "Yesterday mode: you are filling in yesterday, not today. The purple band, outline and button always mean yesterday. “Yesterday · 2 open” in purple at the top of Today says how many habits of yesterday are still open.", mark: yesterdayBand()),
             SignRow(name: "Words under the floating bar (iPhone)", meaning: "the three buttons at the bottom of Today carry their words: Stats, Add, Settings — so no mark is left to guess.", mark: word("Stats")),
         ]),
         SignGroup(title: "Moving things", rows: [
@@ -203,7 +207,8 @@ enum GuideContent {
         GuideTopic(id: "daily", icon: "check", title: "Daily and weekly habits", items: [
             GuideItem(lead: "Daily habits", text: "tap the big circle on a card to check the habit off for today; tap again to undo. The flame shows your current streak: consecutive scheduled days completed. Today doesn't break the streak until it's over. A daily habit can be limited to certain weekdays."),
             GuideItem(lead: "Weekly-target habits", text: "for things like working out, where it's the count that matters, not the day: set a target such as 3× per week and check days off whenever they happen. The card leads with this week's count, “4/6” with “this week” under it, and turns green the moment you reach the target. Under that the flame counts weeks in which you hit the target; the running week never breaks that streak until it's over."),
-            GuideItem(lead: "Forgot yesterday?", text: "press and hold the check circle of a daily or weekly habit to mark yesterday done, without opening the calendar. A short Undo bar confirms it, or tells you yesterday was already done. A normal tap still checks off today. On the Mac you can also right-click the card: Done today, Skip today, Yesterday done. Days filled in afterwards never trigger a milestone celebration."),
+            GuideItem(lead: "Forgot yesterday?", text: "press and hold the check circle of a daily or weekly habit to mark yesterday done, without opening the calendar. A short Undo bar confirms it, or tells you yesterday was already done. A normal tap still checks off today. On the Mac you can also right-click the card: Done today, Skip today, Yesterday done. Days filled in afterwards never trigger a milestone celebration. For several habits at once, use “Yesterday” at the top of Today."),
+            GuideItem(lead: "Filling in yesterday", text: "tap “Yesterday” at the top of Today. A purple band says you are on yesterday. Every tap now works on yesterday: tick, parts, swipe, note. When the last open habit is done or skipped, you are back on today by itself. Tap “Back to today” to leave sooner."),
             GuideItem(lead: "Week dots", text: "the M to S dots show this week, Monday first. Filled dots are completed days, dimmed dots are days the habit isn't scheduled. Each dot is also a shortcut: tap one and the habit's calendar opens on that day, briefly flashing it."),
             GuideItem(lead: "Swipe to act", text: "on iPhone and iPad swipe a card to the right to mark the habit done for today (for fasting: it stops a running fast, or opens the record-hours sheet when none is running), or swipe left to excuse today as a skip day. A ring shows when the swipe is far enough to fire: grey not yet, green yes. Every swipe has the usual Undo bar. Days already done or skipped just tell you so."),
             GuideItem(lead: "Undo", text: "starting or ending a fast, marking days, and removing entries can be taken back for a few seconds with the Undo bar at the bottom, so a stray tap never costs you anything."),

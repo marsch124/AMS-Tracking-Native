@@ -78,7 +78,7 @@ Stored in `DeviceSettings` (UserDefaults of this device, **not** in the shared f
 
 ## 6. Mac specifics
 
-Right-click a card: Done today, Skip today, Yesterday done, Start/Stop fast, Edit. ⌘N new habit. Escape = Cancel on every sheet (`.keyboardShortcut(.cancelAction)`). The window and sidebar follow the standard Mac conventions; the Dock icon shows the badge.
+Right-click a card: Done today, Skip today, Yesterday done (in Yesterday mode: Done yesterday, Skip yesterday, Record a fast for yesterday), Start/Stop fast, Edit. ⌘N new habit. Escape = Cancel on every sheet (`.keyboardShortcut(.cancelAction)`). The window and sidebar follow the standard Mac conventions; the Dock icon shows the badge.
 
 ## 7. Screens (native additions to `03-screens-web.md`)
 
@@ -88,6 +88,22 @@ Every web screen exists (Today, habit page, add/edit sheet, day sheets, fast edi
 - **Settings** (sheet on iPhone, column on iPad/Mac): iCloud status and "Sync now", safety copies, export/import backup, CSV, fasting-history import, reorder habits (drag handles), layout, theme, daily reminder, icon number, archived habits, How it works, What's new, version. There is no "Check for app update".
 - **How it works** (`GuideScreen.swift`): collapsible topics (Your devices and the screens; Daily and weekly habits; Several parts; Fasting; Siri, Shortcuts and the icon menu; Calendar, notes and the past; Last week and Last month; Stats, milestones and aspirations; Adding, editing, reordering; iCloud, safety copies and backups; Reminder and icon number) and the section **Signs in this app**: every mark and colour with its meaning and the drawn mark beside it (day marks, floating-bar words, blue drop outline, swipe ring, drag handle, pixel grid, fasting rings and calendar circles, stage colours, zone words, moon, fork and knife, sidebar marks, amber, icon number, red, blue).
 - **What's new** (`WhatsNewScreen.swift`): a data array `Releases.all` of `Release(version, date, tagline, bullets)`, newest first. 2.0 is open by default; v1.51 down to v1.0 is the web app's history, copied word for word with its dates. Each release has a tappable heading (Show/Hide).
+
+## Yesterday mode (2.2)
+
+For the owner who forgets to log and remembers the next morning. Purple `#7a5af8` means "yesterday", one meaning only.
+
+- **Button**: small, at the top of Today. Label "Yesterday · N open" in purple when N >= 1 habits of yesterday are open (scheduled yesterday, not done, not skipped); otherwise "Yesterday" in dim grey text. Always tappable.
+- **Mode**: tapping switches Today into Yesterday mode. A purple band at the top reads "Filling in yesterday" with the date (e.g. "Sun 29 Nov") and a white button with purple words "Back to today" (`btn-back-to-today`); the band is `yesterday-band`, the small button `btn-yesterday`. Cards get a thin purple outline. A fasting card shows a ring with a plus (nothing recorded yesterday) or a filled check (a fast ended yesterday); its tap opens "Record a fast" for yesterday; the progress ring is hidden and the word under the button reads RECORD.
+- **Actions act on yesterday**: round button ticks/unticks yesterday; part words (Medit | Brea | Cold) tick yesterday's parts; swipe right = yesterday done; swipe left = yesterday a skip day; the note dot shows yesterday's note. A fasting card's round button opens "Record a fast" for yesterday. Press-and-hold on the circle does nothing extra. Streak celebrations never fire for yesterday.
+- **Toasts**: "Yesterday marked done", "Yesterday marked as skip day" and so on, each with Undo.
+- **Data**: actions take `day:`; `SideEffects.openToday(data, day:)` counts the open ones; state `Nav.yesterday`, reset when the app goes to the background.
+- **Auto exit**: when the last open habit of yesterday becomes done or skipped, Today returns to today at once and shows "Yesterday is complete".
+- **Other exits**: "Back to today"; the app going to the background. The mode is never saved to disk.
+- **Normal mode unchanged**: press-and-hold on the circle still marks yesterday done (and opens the yesterday parts sheet for multi-part habits).
+- **Mac**: same button and band. Right-click menu in this mode reads "Done yesterday" / "Skip yesterday" instead of "Done today" / "Skip today".
+- **Guide**: How it works item "Filling in yesterday" (Daily and weekly habits); Signs in this app row "Purple band and outline".
+- **Version**: 2.2 (26).
 
 ## 8. Accessibility identifiers
 

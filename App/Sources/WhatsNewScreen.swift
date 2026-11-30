@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.1"]
+    @State private var open: Set<String> = ["2.2"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.1" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.2" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,24 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native21, native] + web
+    static let all: [Release] = [native22, native21, native] + web
+
+    static let native22 = Release(version: "2.2", date: "30 Nov 2026",
+        tagline: "New: Yesterday mode. Forgot to log? Fill in yesterday from the Today page.",
+        bullets: [
+        "Before, you could only mark yesterday done by pressing and holding the circle, one habit at a time. Now Today has a small button at the top, “Yesterday”. It switches the whole page to yesterday.",
+        "The button reads “Yesterday · 2 open” in purple when yesterday still has habits open (scheduled, not done, not skipped). When nothing is open it just reads “Yesterday”, in grey.",
+        "Yesterday mode: a purple band at the top says “Filling in yesterday” with the date, for example “Sun 29 Nov”, and a white button “Back to today”. The cards get a thin purple outline, so you cannot mistake it for today.",
+        "In this mode every tap works on yesterday, not today. The round button ticks or unticks yesterday. Part words (Medit | Brea | Cold) tick yesterday's parts. Swipe right = yesterday done. Swipe left = yesterday a skip day. The note dot shows yesterday's note.",
+        "A fasting card: its round button shows a plus (no fast ended yesterday) or a check, and opens “Record a fast” for yesterday. The word under it reads RECORD, and the running ring is hidden.",
+        "Press and hold on the circle does nothing extra in this mode. Streak celebrations never fire for yesterday.",
+        "Messages say what happened: “Yesterday marked done”, “Yesterday marked as skip day” and so on, each with Undo.",
+        "When the last open habit of yesterday is done or skipped, the page goes back to today by itself and says “Yesterday is complete”.",
+        "The mode also ends when the app goes to the background, so you never find the app still on yesterday the next day.",
+        "Unchanged: in normal mode, press and hold on the circle still marks yesterday done, as before.",
+        "Mac: the same button and band. Right-click a card in this mode: “Done yesterday” and “Skip yesterday”.",
+        "How it works: new item “Filling in yesterday” in the Today part. Signs in this app has a new row: the purple band, outline and button mean yesterday.",
+        ])
 
     static let native21 = Release(version: "2.1", date: "29 Nov 2026",
         tagline: "The Home Screen icon menu now has up to four entries, and a few wrong words are fixed.",

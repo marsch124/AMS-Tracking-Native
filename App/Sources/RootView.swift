@@ -61,6 +61,9 @@ final class Nav: ObservableObject {
     /// A week dot was tapped: the habit page opens on that day's month and flashes the day.
     @Published var focusDay: String?
     var wide = false
+    /// The Today page works on yesterday (2.2). Ends with "Back to today", when yesterday is complete,
+    /// or when the app goes to the background.
+    @Published var yesterday = false
 
     func open(habit id: String, day: String? = nil) {
         focusDay = day
@@ -122,6 +125,7 @@ struct RootView: View {
         .onChange(of: phase) { _, p in
             if p == .active { store.syncNow(); applyPendingQuickAction() }
             if p == .background {
+                nav.yesterday = false
                 store.saveNow()
                 #if os(iOS)
                 QuickActions.refresh(store.data)   // "Next: …" stays right across midnight

@@ -11,8 +11,10 @@ struct TodayScreen: View {
     var body: some View {
         let _ = store.tick
         let habits = store.data.activeHabits
+        let openYesterday = SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).count
         ScrollView {
             VStack(spacing: 0) {
+                if !habits.isEmpty { YesterdayBar(open: openYesterday).padding(.bottom, 10) }
                 if habits.isEmpty {
                     EmptyToday()
                 } else if grid {
@@ -57,6 +59,60 @@ struct TodayScreen: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .newHabit)) { _ in nav.sheet = .addHabit(prefill: nil) }
+        .onChange(of: openYesterday) { before, now in
+            // The last open habit of yesterday got done or skipped: back to today by itself.
+            if nav.yesterday && before > 0 && now == 0 {
+                withAnimation(.easeOut(duration: 0.2)) { nav.yesterday = false }
+                store.showToast("Yesterday is complete", action: "")
+            }
+        }
+    }
+}
+
+/// The top of the Today page: a small "Yesterday" button, or — in Yesterday mode — the purple band
+/// "Filling in yesterday · Sun 29 Nov" with a full-colour "Back to today".
+private struct YesterdayBar: View {
+    let open: Int
+    @EnvironmentObject var nav: Nav
+
+    var body: some View {
+        if nav.yesterday {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Filling in yesterday").font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                    Text(Fmt.weekdayDayMonth(DayKey.add(DayKey.now, days: -1)) + (open > 0 ? " · \(open) still open" : ""))
+                        .font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+                }
+                Spacer(minLength: 4)
+                Button { withAnimation(.easeOut(duration: 0.2)) { nav.yesterday = false } } label: {
+                    Text("Back to today").font(.subheadline.weight(.bold)).foregroundStyle(Ink.yesterday)
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(Capsule().fill(.white))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("btn-back-to-today")
+            }
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            .background(RoundedRectangle(cornerRadius: 16).fill(Ink.yesterday))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("yesterday-band")
+        } else {
+            HStack {
+                Button { withAnimation(.easeOut(duration: 0.2)) { nav.yesterday = true } } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "chevron.left").font(.caption.weight(.bold))
+                        Text(open > 0 ? "Yesterday · \(open) open" : "Yesterday").font(.subheadline.weight(.semibold))
+                    }
+                    .foregroundStyle(open > 0 ? Ink.yesterday : Ink.dim)
+                    .padding(.horizontal, 11).padding(.vertical, 5)
+                    .background(Capsule().fill(open > 0 ? Ink.yesterday.opacity(0.13) : Ink.surface))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("btn-yesterday")
+                .accessibilityLabel(open > 0 ? "Fill in yesterday, \(open) open" : "Fill in yesterday")
+                Spacer()
+            }
+        }
     }
 }
 
@@ -119,7 +175,8 @@ struct HabitCard: View {
     @State private var dropTarget = false
 
     private var color: Color { Color(hex: habit.color) }
-    private var today: String { DayKey.today() }
+    /// The day this card works on: today, or yesterday in Yesterday mode.
+    private var today: String { nav.yesterday ? DayKey.add(DayKey.today(), days: -1) : DayKey.today() }
     private var zoned: Bool { habit.type == .timer && !grid }
 
     var body: some View {
@@ -130,6 +187,7 @@ struct HabitCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 20).fill(Color.tint(habit.color, 0.17, scheme)))
             .overlay(alignment: .bottom) { if zoned { zoneLabels } }
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(nav.yesterday ? Ink.yesterday.opacity(0.7) : .clear, lineWidth: 1.5))
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(armColor ?? .clear, lineWidth: 2.5))
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(dropTarget ? Ink.accent : .clear, lineWidth: 2))
             .shadow(color: Ink.shadow, radius: 5, y: 2)
@@ -252,7 +310,7 @@ struct HabitCard: View {
                     .background(RoundedRectangle(cornerRadius: 6).fill(pendingIdx == i ? color.opacity(0.18) : .clear))
                     .scaleEffect(pendingIdx == i ? 1.08 : 1)
                     .animation(.easeOut(duration: 0.2), value: taps)
-                    .onTapGesture { cancelTaps(); store.togglePart(habit.id, i) }
+                    .onTapGesture { cancelTaps(); store.togglePart(habit.id, i, day: today) }
                     .accessibilityIdentifier("part-\(i)")
             }
         }
@@ -266,7 +324,7 @@ struct HabitCard: View {
         let running = habit.activeSession != nil
         let doneToday = habit.isDone(today)
         return ZStack {
-            if isTimer, let p = habit.ringProgress() {
+            if isTimer, !nav.yesterday, let p = habit.ringProgress() {
                 Circle().stroke(Ink.border, lineWidth: 5)
                 Circle().trim(from: 0, to: max(0.01, p))
                     .stroke(Color(hex: RingPhase.hex(p)), style: StrokeStyle(lineWidth: 5, lineCap: .round))
@@ -274,7 +332,15 @@ struct HabitCard: View {
             }
             Button { circleTapped() } label: {
                 ZStack {
-                    if isTimer {
+                    if isTimer && nav.yesterday {
+                        if doneToday {
+                            Circle().fill(color)
+                            TrackIcon(name: "check", size: 23, color: .white, lineWidth: 2.2)
+                        } else {
+                            Circle().strokeBorder(color, lineWidth: 3)
+                            TrackIcon(name: "plus", size: 23, color: color, lineWidth: 2)
+                        }
+                    } else if isTimer {
                         if running {
                             Circle().fill(color)
                             TrackIcon(name: "stop", size: 23, color: .white, lineWidth: 2)
@@ -295,14 +361,18 @@ struct HabitCard: View {
             .buttonStyle(PressScale())
             .simultaneousGesture(LongPressGesture(minimumDuration: 0.5).onEnded { _ in circleHeld() })
             .accessibilityIdentifier("check-\(habit.id)")
-            .accessibilityLabel(isTimer ? (running ? "Stop fast" : "Start fast") : (doneToday ? "Done today" : "Not done today"))
+            .accessibilityLabel(isTimer ? (nav.yesterday ? "Record a fast for yesterday" : running ? "Stop fast" : "Start fast")
+                                : nav.yesterday ? (doneToday ? "Done yesterday" : "Not done yesterday") : (doneToday ? "Done today" : "Not done today"))
         }
         .frame(width: 56, height: 56)
     }
 
     private func circleTapped() {
         if held { held = false; return }
-        if habit.type == .timer { store.toggleFast(habit.id); return }
+        if habit.type == .timer {
+            if nav.yesterday { daySheet = .hours(habit: habit.id, day: today) } else { store.toggleFast(habit.id) }
+            return
+        }
         if habit.parts != nil {
             taps += 1
             tapWork?.cancel()
@@ -311,18 +381,18 @@ struct HabitCard: View {
                 guard !Task.isCancelled, let parts = habit.parts else { return }
                 let idx = min(taps, parts.count) - 1
                 taps = 0
-                store.togglePart(habit.id, idx)
+                store.togglePart(habit.id, idx, day: today)
             }
             return
         }
-        store.toggleToday(habit.id)
+        store.toggleToday(habit.id, day: today)
     }
 
     private func cancelTaps() { tapWork?.cancel(); taps = 0 }
 
     /// Press and hold: yesterday done; for a habit in parts, the parts sheet for yesterday. Fasting: nothing.
     private func circleHeld() {
-        guard habit.type != .timer else { return }
+        guard habit.type != .timer, !nav.yesterday else { return }
         held = true
         if habit.parts != nil { daySheet = .parts(habit: habit.id, day: DayKey.add(today, days: -1)) }
         else { store.markYesterday(habit.id) }
@@ -409,7 +479,7 @@ struct HabitCard: View {
         let running = habit.activeSession != nil
         let hasEdit = running || habit.lastFinished != nil
         return HStack(spacing: 12) {
-            Text(running ? "STOP" : "START").frame(width: 56)
+            Text(nav.yesterday ? "RECORD" : running ? "STOP" : "START").frame(width: 56)
             Text("STATS").frame(maxWidth: .infinity, alignment: .leading)
             if hasEdit { Text("EDIT") }
         }
@@ -444,9 +514,9 @@ struct HabitCard: View {
                 let fire = dx
                 withAnimation(.easeOut(duration: 0.18)) { dx = 0 }
                 if fire > 72 {
-                    if !store.swipeDone(habit.id) { daySheet = .hours(habit: habit.id, day: today) }
+                    if !store.swipeDone(habit.id, day: today) { daySheet = .hours(habit: habit.id, day: today) }
                 } else if fire < -72 {
-                    store.swipeSkip(habit.id)
+                    store.swipeSkip(habit.id, day: today)
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { swiping = false }
             }
@@ -456,14 +526,23 @@ struct HabitCard: View {
     #if os(macOS)
     @ViewBuilder private var macMenu: some View {
         Button("Open \(habit.displayName)") { nav.open(habit: habit.id) }
-        if habit.type == .timer {
-            Button(habit.activeSession != nil ? "Stop the fast" : "Start a fast") { store.toggleFast(habit.id) }
-            Button("Record a fast for today…") { daySheet = .hours(habit: habit.id, day: today) }
+        if nav.yesterday {
+            if habit.type == .timer {
+                Button("Record a fast for yesterday…") { daySheet = .hours(habit: habit.id, day: today) }
+            } else {
+                Button("Done yesterday") { _ = store.swipeDone(habit.id, day: today) }
+            }
+            Button("Skip yesterday") { store.swipeSkip(habit.id, day: today) }
         } else {
-            Button("Done today") { _ = store.swipeDone(habit.id) }
-            Button("Yesterday done") { circleHeld(); held = false }
+            if habit.type == .timer {
+                Button(habit.activeSession != nil ? "Stop the fast" : "Start a fast") { store.toggleFast(habit.id) }
+                Button("Record a fast for today…") { daySheet = .hours(habit: habit.id, day: today) }
+            } else {
+                Button("Done today") { _ = store.swipeDone(habit.id) }
+                Button("Yesterday done") { circleHeld(); held = false }
+            }
+            Button("Skip today") { store.swipeSkip(habit.id) }
         }
-        Button("Skip today") { store.swipeSkip(habit.id) }
         Divider()
         Button("Edit habit…") { nav.sheet = .editHabit(habit.id) }
     }

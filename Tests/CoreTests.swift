@@ -231,6 +231,23 @@ final class ActionTests: XCTestCase {
         XCTAssertNil(store.celebration)
     }
 
+    func testYesterdayModeWorksOnYesterdayAndNeverCelebrates() {
+        let store = makeStore()
+        let y = DayKey.add(DayKey.today(), days: -1)
+        var h = Habit(id: "r", name: "Read", createdAt: DayKey.add(DayKey.today(), days: -20))
+        for n in 2...7 { h.done[DayKey.add(DayKey.today(), days: -n)] = .all }
+        store.add(h)
+        store.add(Habit(id: "w", name: "Walk", createdAt: DayKey.add(DayKey.today(), days: -20)))
+        XCTAssertEqual(SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).count, 2)
+        store.toggleToday("r", day: y)
+        XCTAssertNotNil(store.data.habit("r")?.done[y])
+        XCTAssertNil(store.data.habit("r")?.done[DayKey.today()])
+        XCTAssertNil(store.celebration)
+        store.swipeSkip("w", day: y)
+        XCTAssertTrue(store.data.habit("w")?.skip.contains(y) == true)
+        XCTAssertEqual(SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).count, 0)
+    }
+
     func testImportReplacesEverythingAndRemovalsReachOtherDevices() {
         let store = makeStore()
         store.add(Habit(id: "mine", name: "Here"))

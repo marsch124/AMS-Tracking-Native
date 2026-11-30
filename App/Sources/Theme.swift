@@ -17,6 +17,8 @@ enum Ink {
     static let amber = Color(hex: "#e0a80f")
     static let danger = Color(hex: "#e5484d")
     static let gold = Color(hex: "#c9a227")
+    /// Purple = "yesterday": the Yesterday button and the Yesterday-mode band of the Today page (2.2).
+    static let yesterday = Color(hex: "#7a5af8")
 
     static let bg = Color.dynamic(light: "#f2f4f8", dark: "#0d1117")
     static let surface = Color.dynamic(light: "#ffffff", dark: "#161b26")

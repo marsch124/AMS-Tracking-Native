@@ -22,6 +22,7 @@ enum PictureArgs {
             if let type { QuickActions.handle(type) }
             #endif
         }
+        if args.contains("-yesterday") { nav.yesterday = true }   // 2.2: Today in Yesterday mode
         switch value("-sheet") {
         case "add": nav.sheet = .addHabit(prefill: nil)
         case "settings": nav.sheet = .settings

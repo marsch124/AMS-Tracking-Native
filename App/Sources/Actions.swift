@@ -9,21 +9,22 @@ extension Store {
     // MARK: Check-off habits
 
     /// The big circle: today done ⇄ not done (a skip mark on today goes). Silent, like the web app.
-    func toggleToday(_ id: String) {
+    /// With `day` = yesterday (the Yesterday mode of the Today page) it works on that day, never celebrates.
+    func toggleToday(_ id: String, day: String? = nil) {
         guard let h = data.habit(id) else { return }
-        let k = today
+        let k = day ?? today
         let becomesDone = h.done[k] == nil
         update(id) { h in
             h.skip.remove(k)
             if becomesDone { h.done[k] = .all } else { h.done[k] = nil }
         }
-        if becomesDone { maybeCelebrateStreak(id) }
+        if becomesDone && k == today { maybeCelebrateStreak(id) }
     }
 
     /// One part of "Medit | Brea | Cold" for today.
-    func togglePart(_ id: String, _ idx: Int) {
+    func togglePart(_ id: String, _ idx: Int, day: String? = nil) {
         guard let h = data.habit(id) else { return }
-        let k = today
+        let k = day ?? today
         let before = h.doneParts(k)
         let on = before.contains(idx)
         let after = on ? before.filter { $0 != idx } : (before + [idx]).sorted()
@@ -32,7 +33,7 @@ extension Store {
             h.skip.remove(k)
             h.done[k] = after.isEmpty ? nil : .parts(after)
         }
-        if before.isEmpty && !after.isEmpty { maybeCelebrateStreak(id) }
+        if before.isEmpty && !after.isEmpty && k == today { maybeCelebrateStreak(id) }
         let name = h.parts.map { idx < $0.count ? $0[idx] : "Part" } ?? "Part"
         showToast("\(name) \(on ? "cleared" : "done")") { [weak self] in self?.restore(snapshot) }
     }
@@ -49,41 +50,44 @@ extension Store {
 
     /// Swipe right. Returns false when the fasting card wants the record-hours sheet instead.
     @discardableResult
-    func swipeDone(_ id: String) -> Bool {
+    func swipeDone(_ id: String, day: String? = nil) -> Bool {
         guard let h = data.habit(id) else { return true }
-        let k = today
+        let k = day ?? today
+        let isToday = k == today
+        let dayWord = isToday ? "today" : "yesterday"
         if h.type == .timer {
-            if h.activeSession != nil { toggleFast(id); return true }
-            if h.isDone(k) { showToast("Already done today"); return true }
+            if isToday && h.activeSession != nil { toggleFast(id); return true }
+            if h.isDone(k) { showToast("Already done \(dayWord)"); return true }
             return false
         }
         if let parts = h.parts {
             let before = h.doneParts(k)
-            if before.count >= parts.count { showToast("Already done today"); return true }
+            if before.count >= parts.count { showToast("Already done \(dayWord)"); return true }
             let snapshot = h
             update(id) { h in h.skip.remove(k); h.done[k] = .all }
-            if before.isEmpty { maybeCelebrateStreak(id) }
-            showToast("All parts marked done") { [weak self] in self?.restore(snapshot) }
+            if before.isEmpty && isToday { maybeCelebrateStreak(id) }
+            showToast(isToday ? "All parts marked done" : "Yesterday: all parts done") { [weak self] in self?.restore(snapshot) }
             return true
         }
-        if h.done[k] != nil { showToast("Already done today"); return true }
+        if h.done[k] != nil { showToast("Already done \(dayWord)"); return true }
         let snapshot = h
         update(id) { h in h.skip.remove(k); h.done[k] = .all }
-        maybeCelebrateStreak(id)
-        showToast("Marked done") { [weak self] in self?.restore(snapshot) }
+        if isToday { maybeCelebrateStreak(id) }
+        showToast(isToday ? "Marked done" : "Yesterday marked done") { [weak self] in self?.restore(snapshot) }
         return true
     }
 
     /// Swipe left: today becomes a skip day.
-    func swipeSkip(_ id: String) {
+    func swipeSkip(_ id: String, day: String? = nil) {
         guard let h = data.habit(id) else { return }
-        let k = today
-        if h.isDone(k) { showToast("Already done today — nothing to skip"); return }
-        if h.skip.contains(k) { showToast("Today is already a skip day"); return }
-        if h.type == .timer && h.activeSession != nil { showToast("A fast is running — stop it first"); return }
+        let k = day ?? today
+        let isToday = k == today
+        if h.isDone(k) { showToast(isToday ? "Already done today — nothing to skip" : "Already done yesterday — nothing to skip"); return }
+        if h.skip.contains(k) { showToast(isToday ? "Today is already a skip day" : "Yesterday is already a skip day"); return }
+        if isToday && h.type == .timer && h.activeSession != nil { showToast("A fast is running — stop it first"); return }
         let snapshot = h
         update(id) { $0.skip.insert(k) }
-        showToast("Today marked as skip day") { [weak self] in self?.restore(snapshot) }
+        showToast(isToday ? "Today marked as skip day" : "Yesterday marked as skip day") { [weak self] in self?.restore(snapshot) }
     }
 
     /// Milestones fire once each, only from a live check-off.
