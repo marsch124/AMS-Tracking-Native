@@ -115,6 +115,8 @@ enum QuickActions {
     static let todayItem = "ams.open.today"
     static let addItem = "ams.add"
     static let lastWeekItem = "ams.open.lastWeek"
+    /// 2.3: opens Today in Yesterday mode (also the morning check's notification).
+    static let yesterdayItem = "ams.open.yesterday"
     /// A tap on the menu item that launched the app, applied once the window is there.
     @MainActor static var pending: String?
 
@@ -122,7 +124,9 @@ enum QuickActions {
     struct Entry: Equatable { let type: String; let title: String; let subtitle: String?; let icon: String }
 
     /// The menu as it fits right now, top first (iOS shows at most four):
-    /// fasting · next open habit (or "All done today") · Add Habit · Last Week.
+    /// fasting · next open habit (or "All done today") · Fill in Yesterday · Add Habit · Last Week.
+    /// With five, Add Habit is left out (2.3). "Fill in Yesterday" is always there: the menu is not renewed
+    /// at midnight, so it cannot know in the morning whether yesterday is complete.
     @MainActor
     static func plan(_ data: TrackingData, day: Date = DayKey.now) -> [Entry] {
         var out: [Entry] = []
@@ -142,8 +146,12 @@ enum QuickActions {
                 out.append(Entry(type: todayItem, title: "Today", subtitle: "All done today", icon: "QuickNext"))
             }
         }
+        if !data.activeHabits.isEmpty {
+            out.append(Entry(type: yesterdayItem, title: "Fill in Yesterday", subtitle: "Tick off what you missed", icon: "QuickYesterday"))
+        }
         out.append(Entry(type: addItem, title: "Add Habit", subtitle: nil, icon: "QuickAdd"))
         out.append(Entry(type: lastWeekItem, title: "Last Week", subtitle: nil, icon: "QuickWeek"))
+        if out.count > 4 { out.removeAll { $0.type == addItem } }
         return out
     }
 
@@ -175,6 +183,23 @@ enum QuickActions {
               let steps = try? JSONDecoder().decode([Step].self, from: raw) else { return }
         UserDefaults.standard.removeObject(forKey: key)
         for s in steps.sorted(by: { $0.t < $1.t }) { Store.shared.applyFastAction(s.a, at: s.t, source: s.src) }
+    }
+}
+
+/// A tap on the morning check's notification opens Today in Yesterday mode (2.3).
+final class NotificationTaps: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotificationTaps()
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler done: @escaping () -> Void) {
+        let open = response.notification.request.content.userInfo["open"] as? String
+        Task { @MainActor in
+            if open == "yesterday" { QuickNav.shared.request = QuickActions.yesterdayItem }
+            done()
+        }
+    }
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+        done([.banner, .list, .sound])
     }
 }
 
@@ -232,6 +257,7 @@ enum SideEffects {
         let isToday = k == DayKey.today()
         return data.activeHabits.filter { h in
             guard h.isScheduled(k), !h.isDone(k), !h.skip.contains(k) else { return false }
+            if h.trackedFrom(today: k) > k { return false }   // a habit made after that day was not open then
             if isToday && h.type == .timer && h.activeSession != nil { return false }
             return true
         }
@@ -258,16 +284,53 @@ enum SideEffects {
     }
 
     static let ids = (0..<30).map { "ams.reminder.\($0)" }
+    static let morningIds = (0..<30).map { "ams.morning.\($0)" }
+
+    /// "Yesterday 2 still open: Reading, Workout" (2.3).
+    static func morningBody(_ open: [Habit]) -> String {
+        open.count == 1 ? "Yesterday still open: \(open[0].displayName)"
+            : "Yesterday \(open.count) still open: " + open.map(\.displayName).joined(separator: ", ")
+    }
+
+    /// The morning check (2.3): the next 30 mornings at the chosen time, only when the day before has
+    /// something open. For days still to come that means: open as things stand now — a tick renews the plan.
+    static func morningPlan(_ data: TrackingData, time: String, now: Date = DayKey.now) -> [(at: Date, body: String)] {
+        let parts = time.split(separator: ":").compactMap { Int($0) }
+        guard parts.count == 2 else { return [] }
+        var out: [(at: Date, body: String)] = []
+        for i in 0..<30 {
+            let day = DayKey.add(DayKey.startOfDay(now), days: i)
+            guard let at = DayKey.calendar.date(bySettingHour: parts[0], minute: parts[1], second: 0, of: day),
+                  at > now.addingTimeInterval(5) else { continue }
+            let open = openToday(data, day: DayKey.add(day, days: -1))
+            guard !open.isEmpty else { continue }
+            out.append((at, morningBody(open)))
+        }
+        return out
+    }
 
     static func planReminders(_ data: TrackingData, _ device: DeviceSettings, store: Store) async {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: ids)
-        guard device.reminderOn else { return }
+        center.removePendingNotificationRequests(withIdentifiers: ids + morningIds)
+        guard device.reminderOn || device.morningOn else { return }
         let status = await center.notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional else {
-            if status == .denied { store.device.reminderOn = false; store.device.lostPermission = true }
+            if status == .denied { store.device.reminderOn = false; store.device.morningOn = false; store.device.lostPermission = true }
             return
         }
+        if device.morningOn {
+            for (i, m) in morningPlan(data, time: device.morningTime).enumerated() {
+                let content = UNMutableNotificationContent()
+                content.title = "AMS Tracking"
+                content.body = m.body
+                content.sound = .default
+                content.userInfo = ["open": "yesterday"]
+                let comps = DayKey.calendar.dateComponents([.year, .month, .day, .hour, .minute], from: m.at)
+                try? await center.add(UNNotificationRequest(identifier: morningIds[i], content: content,
+                                      trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+            }
+        }
+        guard device.reminderOn else { return }
         let parts = device.reminderTime.split(separator: ":").compactMap { Int($0) }
         guard parts.count == 2 else { return }
         let now = DayKey.now

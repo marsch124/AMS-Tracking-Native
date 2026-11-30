@@ -18,7 +18,7 @@ enum PictureArgs {
             #if os(iOS)
             let plan = QuickActions.plan(Store.shared.data)
             let type = q == "next" ? plan.first { $0.type.hasPrefix(QuickActions.nextPrefix) }?.type
-                : ["add": QuickActions.addItem, "lastWeek": QuickActions.lastWeekItem, "today": QuickActions.todayItem][q]
+                : ["add": QuickActions.addItem, "yesterday": QuickActions.yesterdayItem, "lastWeek": QuickActions.lastWeekItem, "today": QuickActions.todayItem][q]
             if let type { QuickActions.handle(type) }
             #endif
         }

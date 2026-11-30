@@ -165,6 +165,9 @@ struct RootView: View {
             nav.open(.lastWeek)
         } else if type == QuickActions.todayItem {
             if nav.wide { nav.section = .today }
+        } else if type == QuickActions.yesterdayItem {
+            if nav.wide { nav.section = .today }
+            nav.yesterday = true
         }
     }
 

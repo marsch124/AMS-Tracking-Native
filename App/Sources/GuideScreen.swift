@@ -134,6 +134,9 @@ private func tick() -> AnyView {
 private func forkAndKnife() -> AnyView {
     AnyView(Image("QuickStop").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20).foregroundStyle(Ink.text))
 }
+private func backArrow() -> AnyView {
+    AnyView(Image("QuickYesterday").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20).foregroundStyle(Ink.text))
+}
 private func yesterdayBand() -> AnyView {
     AnyView(RoundedRectangle(cornerRadius: 6).fill(Ink.yesterday).frame(width: 34, height: 14))
 }
@@ -174,6 +177,7 @@ enum SignList {
         ]),
         SignGroup(title: "Home Screen icon menu", rows: [
             SignRow(name: "Check mark (icon menu)", meaning: "“Next: …” — the next habit still open today. It opens that habit's page.", mark: icon("check", Ink.accent)),
+            SignRow(name: "Back-turn arrow (icon menu)", meaning: "“Fill in Yesterday” — opens Today in Yesterday mode, with the purple band. The same arrow turns back to yesterday only here.", mark: backArrow()),
             SignRow(name: "Plus (icon menu)", meaning: "“Add Habit” — add a new habit. Same plus as on Today.", mark: icon("plus", Ink.accent)),
             SignRow(name: "Light bulb (icon menu)", meaning: "“Last Week” — the written look back. Same bulb as Last week and Last month.", mark: icon("bulb", Ink.accent)),
         ]),
@@ -230,13 +234,14 @@ enum GuideContent {
         ]),
         GuideTopic(id: "siri", icon: "play", title: "Siri, Shortcuts and the icon menu", items: [
             GuideItem(lead: "Which habit", text: "all of these act on your first fasting habit (the first start and stop habit in the list that is not archived)."),
-            GuideItem(lead: "Press and hold the icon", text: "on iPhone and iPad the Home Screen menu shows up to four entries. It is renewed after every change and when you leave the app."),
+            GuideItem(lead: "Press and hold the icon", text: "on iPhone and iPad the Home Screen menu shows up to four entries, in this order: fasting, Next, Fill in Yesterday, Add Habit, Last Week. iOS shows only four, so with a fasting habit Add Habit is left out (use + Add in the app). It is renewed after every change and when you leave the app."),
             GuideItem(lead: "Start Fasting / Stop Fasting", text: "only if you have a fasting habit. A small moon means Start Fasting; a fork and knife means Stop Fasting, with the line “Since 20:13”. A tap changes the fast at once."),
             GuideItem(lead: "Next: a habit", text: "a check mark. The name is the first habit still open today, and the line under it says how many are open (“3 still open today”, or “The last one open today”). A tap opens that habit's page. Fasts that are running are skipped."),
             GuideItem(lead: "When all is done", text: "the entry reads “Today” with “All done today” and opens Today. With no habits at all, it is not shown."),
+            GuideItem(lead: "Fill in Yesterday", text: "a small arrow that turns back, with “Tick off what you missed”. A tap opens Today in Yesterday mode, with the purple band. It is always in the menu; when nothing is open, the band simply shows nothing open."),
             GuideItem(lead: "Add Habit", text: "a plus. It opens the new-habit form. Nothing is made until you tap Save."),
             GuideItem(lead: "Last Week", text: "a light bulb. It opens the Last week page."),
-            GuideItem(lead: "What acts at once", text: "only the two fasting entries. The other three just open a page."),
+            GuideItem(lead: "What acts at once", text: "only the two fasting entries. The others just open a page."),
             GuideItem(lead: "Siri", text: "nothing to set up. Say “Hey Siri, start fasting in Tracking” or “stop fasting in Tracking” (“start a fast in Tracking” and “end my fast in Tracking” work too). Siri changes your data directly and answers out loud without opening the app, for example “Fast started at 20:13. Goal 16 h, until 12:13.” or “Fast ended after 16 h 5 min. Goal of 16 h met.” Start while a fast runs: “You are already fasting, since 20:13.” Stop with none running: “No fast is running.”"),
             GuideItem(lead: "Shortcuts and Spotlight", text: "Start Fasting and Stop Fasting appear by themselves in the Shortcuts app under Tracking — put them in your own shortcuts, on the Action button, or find them in Spotlight. To say only “Hey Siri, start fasting”, add the Tracking action in Shortcuts and name the shortcut “Start Fasting” (the same for Stop Fasting)."),
             GuideItem(lead: "On the Mac", text: "Siri and Shortcuts work too, with the same two actions."),
@@ -285,6 +290,7 @@ enum GuideContent {
         ]),
         GuideTopic(id: "reminder", icon: "bell", title: "Reminder and icon number", items: [
             GuideItem(lead: "Daily reminder", text: "Settings, Daily reminder: pick the time, allow notifications, done. The device plans a notification for the next 30 days at that hour, naming what is still open: “2 still open: Intermittent Fasting, Reading”. No server is involved. It is planned again whenever you open the app or tick something; when everything scheduled for today is done, no reminder comes. If the app is not opened for 30 days the reminders stop until you open it again."),
+            GuideItem(lead: "Morning check", text: "Settings, Morning check: switch it on, pick the time (08:00 to begin with), allow notifications. At that time you get a note only when yesterday still has something open, for example “Yesterday 2 still open: Reading, Workout”. Nothing comes when yesterday was complete. A tap on the note opens yesterday, ready to fill in. It is planned for the next 30 days, again whenever you open the app or tick something. It works on the Mac too."),
             GuideItem(lead: "Per device", text: "the reminder and the icon number are set on each device on its own — a phone may remind you at 20:00 and the Mac not at all."),
             GuideItem(lead: "Icon number", text: "the app icon can show how many scheduled habits are still open today. It is off until you switch it on in Settings. It needs your yes to notifications, the same permission as the reminder. On the Mac the number is on the Dock icon."),
         ]),

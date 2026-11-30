@@ -248,6 +248,21 @@ final class ActionTests: XCTestCase {
         XCTAssertEqual(SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).count, 0)
     }
 
+    /// 2.3: the morning check only for mornings whose yesterday has something open; old device settings still load.
+    func testMorningCheckOnlyWhenYesterdayIsOpen() throws {
+        var data = TrackingData()
+        let now = DayKey.date("2026-11-30")!.addingTimeInterval(6 * 3600)   // Mon 06:00
+        var read = Habit(id: "r", name: "Reading", createdAt: "2026-11-01")
+        read.done["2026-11-29"] = .all
+        data.habits = [read, Habit(id: "n", name: "New", createdAt: "2026-11-30")]
+        let plan = SideEffects.morningPlan(data, time: "08:00", now: now)
+        XCTAssertFalse(plan.contains { DayKey.key($0.at) == "2026-11-30" })   // Sunday was complete; "New" did not exist yet
+        XCTAssertEqual(plan.first.map { DayKey.key($0.at) }, "2026-12-01")
+        XCTAssertEqual(plan.first?.body, "Yesterday 2 still open: Reading, New")
+        let old = try JSONDecoder().decode(DeviceSettings.self, from: Data(#"{"reminderOn":true,"reminderTime":"21:00","badge":false,"lostPermission":false}"#.utf8))
+        XCTAssertTrue(old.reminderOn); XCTAssertFalse(old.morningOn); XCTAssertEqual(old.morningTime, "08:00")
+    }
+
     func testImportReplacesEverythingAndRemovalsReachOtherDevices() {
         let store = makeStore()
         store.add(Habit(id: "mine", name: "Here"))
@@ -270,7 +285,7 @@ final class ActionTests: XCTestCase {
         let fast = Habit(name: "IF", type: .timer, goalHours: 16)
         data.habits = [read, walk, fast]
         let plan = QuickActions.plan(data, day: day)
-        XCTAssertEqual(plan.map(\.type), [QuickActions.startItem, QuickActions.nextPrefix + read.id, QuickActions.addItem, QuickActions.lastWeekItem])
+        XCTAssertEqual(plan.map(\.type), [QuickActions.startItem, QuickActions.nextPrefix + read.id, QuickActions.yesterdayItem, QuickActions.lastWeekItem])
         XCTAssertEqual(plan[1].title, "Next: Read")
         XCTAssertEqual(plan[1].subtitle, "3 still open today")
         read.done[DayKey.today()] = .all

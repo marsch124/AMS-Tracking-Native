@@ -1,0 +1,23 @@
+Tracking 2.3 adds "Fill in Yesterday" to the icon menu and a Morning check.
+
+Please try these:
+
+1. Press and hold the Tracking icon on iPhone. The menu should show, in this order: Start/Stop Fasting (if you have a fasting habit), Next (or Today), "Fill in Yesterday" with "Tick off what you missed" and a small arrow that turns back, then Add Habit and Last Week. With a fasting habit, Add Habit is left out (iOS shows four).
+
+2. Tap "Fill in Yesterday". Today should open with the purple band "Filling in yesterday". If nothing is open, the band shows nothing open.
+
+3. Open Settings. Under Daily reminder there is a new row "Morning check" with a switch and a time (08:00). It starts off.
+
+4. Switch it on. Allow notifications. A message says "Morning check on — every day at 08:00". The note under the row reads "Every day at 08:00 when yesterday has something open — a tap opens yesterday."
+
+5. Change the time to 08:30. A message says "Morning check moved to 08:30".
+
+6. Leave a habit of yesterday open, set the time two minutes ahead, close the app. A notification titled "AMS Tracking" should come, for example "Yesterday 2 still open: Reading, Workout". Tap it: Today opens in Yesterday mode.
+
+7. When yesterday is complete, no notification should come.
+
+8. Open How it works. In "Siri, Shortcuts and the icon menu" there is a "Fill in Yesterday" item. In "Reminder and icon number" there is a "Morning check" item. In Signs in this app, group Home Screen icon menu, find the new arrow row.
+
+9. Mac: Settings has the Morning check too.
+
+Please tell me about: a menu entry in the wrong place; a notification that came when yesterday was complete, or did not come when something was open; a mark you cannot tell the meaning of.

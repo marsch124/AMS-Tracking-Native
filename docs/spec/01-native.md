@@ -64,17 +64,19 @@ Update check and Update button (TestFlight brings versions); the "back up" remin
 All three change the data **directly** through `Store`/`Actions` (`applyFastAction`) — no pending queue and no waiting for the app to open. They act on the first non-archived start/stop habit.
 
 - **App Intents** `StartFastingIntent`, `StopFastingIntent` and `AppShortcuts` phrases: "Start fasting in Tracking", "Start a fast in Tracking", "Start my fast in Tracking", "Start fasting with Tracking", "Tracking start fasting"; "Stop fasting in Tracking", "End my fast in Tracking", "Stop my fast in Tracking", "Stop fasting with Tracking", "Tracking stop fasting". Siri answers out loud without opening the app: "Fast started at 20:13. Goal 16 h, until 12:13." / "Fast ended after 16 h 5 min. Goal of 16 h met." / "You are already fasting, since 20:13." / "No fast is running." / "Open Tracking once, then try again." (no data yet). Also in Shortcuts and Spotlight; also on the Mac.
-- **Home Screen icon menu** (iPhone, iPad; since 2.1): up to four dynamic quick actions, in this order.
+- **Home Screen icon menu** (iPhone, iPad; since 2.1; entry 3 since 2.3): up to four dynamic quick actions, in this order. iOS shows at most four.
   1. **Start Fasting** (moon, asset `QuickStart`, id `ams.fast.start`) when no fast runs, or **Stop Fasting** (fork and knife, asset `QuickStop`, id `ams.fast.stop`) with the subtitle "Since HH:MM" while one runs. Only when a start/stop habit exists. Acts at once through `applyFastAction`, like Siri.
   2. **Next: <habit name>** (check mark, asset `QuickNext`, id `ams.open.next:<habitId>`), subtitle "N still open today" or "The last one open today". The habit is the first in the Today order that is scheduled today, neither done nor skipped, and not a running fast. Opens that habit's page. When nothing is open it reads **Today** with the subtitle "All done today", id `ams.open.today`, and opens Today. Not shown when there are no habits.
-  3. **Add Habit** (plus, asset `QuickAdd`, id `ams.add`): opens the new-habit form; nothing is created until Save.
-  4. **Last Week** (light bulb, asset `QuickWeek`, id `ams.open.lastWeek`): opens the Last week page.
-  Only the fasting entries change data; entries 2 to 4 only navigate. The list is rebuilt by `SideEffects.refresh` (after every change) and when the app goes to the background. The plan (which entries, titles, subtitles, ids, order) comes from the pure function `QuickActions.plan(_:)`, which is unit-tested; the shortcut items are made from that plan.
+  3. **Fill in Yesterday** (back-turn arrow, asset `QuickYesterday`, id `ams.open.yesterday`, subtitle "Tick off what you missed", since 2.3): opens Today in Yesterday mode. Always present.
+  4. **Add Habit** (plus, asset `QuickAdd`, id `ams.add`): opens the new-habit form; nothing is created until Save. Left out when a fasting habit exists, because iOS shows at most four (the four slots are then fasting, Next, Fill in Yesterday, Last Week). Adding a habit stays available as + Add in the app.
+  5. **Last Week** (light bulb, asset `QuickWeek`, id `ams.open.lastWeek`): opens the Last week page.
+  Before 2.3: Fasting, Next, Add Habit, Last Week. From 2.3: Fasting, Next, Fill in Yesterday, Add Habit, Last Week, cut to four.
+  Only the fasting entries change data; the others only navigate. The list is rebuilt by `SideEffects.refresh` (after every change) and when the app goes to the background. The plan (which entries, titles, subtitles, ids, order) comes from the pure function `QuickActions.plan(_:)`, which is unit-tested; the shortcut items are made from that plan.
 - Same message and Undo bar as tapping the card when the app is open.
 
 ## 5. Reminder and badge (per device)
 
-Stored in `DeviceSettings` (UserDefaults of this device, **not** in the shared file). Reminder: local notifications, ids `ams.reminder.0…29`, one per day for the next 30 days at the chosen time (default 20:00), text "N still open: A, B" or "Time to fill in your tracked items"; a day with nothing open gets none; re-planned on every launch, foreground and data change. Badge: number of scheduled habits still open today (off until switched on in Settings); on the Mac it is the Dock tile. Both need notification permission. No server of any kind.
+Stored in `DeviceSettings` (UserDefaults of this device, **not** in the shared file). Morning check (2.3) is stored alongside, see "Yesterday from the icon menu and the morning check (2.3)". Reminder: local notifications, ids `ams.reminder.0…29`, one per day for the next 30 days at the chosen time (default 20:00), text "N still open: A, B" or "Time to fill in your tracked items"; a day with nothing open gets none; re-planned on every launch, foreground and data change. Badge: number of scheduled habits still open today (off until switched on in Settings); on the Mac it is the Dock tile. Both need notification permission. No server of any kind.
 
 ## 6. Mac specifics
 
@@ -85,7 +87,7 @@ Right-click a card: Done today, Skip today, Yesterday done (in Yesterday mode: D
 Every web screen exists (Today, habit page, add/edit sheet, day sheets, fast editor, Stats, Last week, Last month, Aspirations, Settings, How it works, What's new). Differences:
 
 - **Today**: cards, grid/list layout, week dots, tap areas, swipe (right done, left skip) with a ring that is grey until far enough and green when it will fire; **reorder** by pressing and holding a card (not the round button) and dragging it onto another, a blue outline marks the target; the order is saved at once with Undo and is shared by iCloud. The Last week / Last month buttons sit under the cards on iPhone and are sidebar entries on iPad/Mac.
-- **Settings** (sheet on iPhone, column on iPad/Mac): iCloud status and "Sync now", safety copies, export/import backup, CSV, fasting-history import, reorder habits (drag handles), layout, theme, daily reminder, icon number, archived habits, How it works, What's new, version. There is no "Check for app update".
+- **Settings** (sheet on iPhone, column on iPad/Mac): iCloud status and "Sync now", safety copies, export/import backup, CSV, fasting-history import, reorder habits (drag handles), layout, theme, daily reminder, morning check (2.3), icon number, archived habits, How it works, What's new, version. There is no "Check for app update".
 - **How it works** (`GuideScreen.swift`): collapsible topics (Your devices and the screens; Daily and weekly habits; Several parts; Fasting; Siri, Shortcuts and the icon menu; Calendar, notes and the past; Last week and Last month; Stats, milestones and aspirations; Adding, editing, reordering; iCloud, safety copies and backups; Reminder and icon number) and the section **Signs in this app**: every mark and colour with its meaning and the drawn mark beside it (day marks, floating-bar words, blue drop outline, swipe ring, drag handle, pixel grid, fasting rings and calendar circles, stage colours, zone words, moon, fork and knife, sidebar marks, amber, icon number, red, blue).
 - **What's new** (`WhatsNewScreen.swift`): a data array `Releases.all` of `Release(version, date, tagline, bullets)`, newest first. 2.0 is open by default; v1.51 down to v1.0 is the web app's history, copied word for word with its dates. Each release has a tappable heading (Show/Hide).
 
@@ -104,6 +106,19 @@ For the owner who forgets to log and remembers the next morning. Purple `#7a5af8
 - **Mac**: same button and band. Right-click menu in this mode reads "Done yesterday" / "Skip yesterday" instead of "Done today" / "Skip today".
 - **Guide**: How it works item "Filling in yesterday" (Daily and weekly habits); Signs in this app row "Purple band and outline".
 - **Version**: 2.2 (26).
+
+## Yesterday from the icon menu and the morning check (2.3)
+
+Two ways into Yesterday mode (see "Yesterday mode (2.2)") without opening the Today button first.
+
+- **Icon menu entry**: type id `ams.open.yesterday`, title "Fill in Yesterday", subtitle "Tick off what you missed", asset `QuickYesterday` (hand-drawn back-turn arrow). A tap opens Today with `Nav.yesterday` set. Always in the menu: the menu cannot know in advance whether yesterday is complete; with nothing open the purple band simply shows nothing open. Order: Start/Stop Fasting (only with a fasting habit), Next: <habit> (or Today · All done today), Fill in Yesterday, Add Habit, Last Week. iOS shows at most four, so with a fasting habit Add Habit is left out of the menu (+ Add in the app still adds a habit). Before 2.3: Fasting, Next, Add Habit, Last Week. Unit-tested through `QuickActions.plan(_:)`.
+- **Morning check**: local notifications, ids `ams.morning.0…29`, one per day for the next 30 days at the chosen time (default 08:00). Title "AMS Tracking". Body only when yesterday has something open (scheduled yesterday, not done, not skipped): "Yesterday N still open: A, B". Yesterday complete = no notification for that day. userInfo `open: yesterday`; tapping it opens Today in Yesterday mode.
+- **Planning**: like the daily reminder — re-planned on every launch, foreground and data change (`SideEffects`). If the app is not opened for 30 days the checks stop until it is opened again. Needs notification permission (asked on switching on). No server.
+- **Settings**: `DeviceSettings` (this device only, not in the shared file) gets `morningOn` (default false) and `morningTime` (default 08:00). Old saved settings without these keys still load (decoded with defaults). Row under Daily reminder: identifiers `morning-row`, `morning-toggle`, `morning-time`, `morning-note`. Note text: "Every day at 08:00 when yesterday has something open — a tap opens yesterday." (the time follows the picked time).
+- **Toasts**: "Morning check on — every day at 08:00"; moving the time: "Morning check moved to 08:30".
+- **Mac**: the Morning check works there too; the icon menu does not exist on the Mac.
+- **Guide**: How it works, topic "Siri, Shortcuts and the icon menu": item "Fill in Yesterday" and the new order; topic "Reminder and icon number": item "Morning check"; Signs in this app, group Home Screen icon menu: row "Back-turn arrow (icon menu)" (the mark is the `QuickYesterday` asset itself, as "Fork and knife" uses `QuickStop`).
+- **Version**: 2.3 (27).
 
 ## 8. Accessibility identifiers
 

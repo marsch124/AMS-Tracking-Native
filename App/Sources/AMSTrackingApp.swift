@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct AMSTrackingApp: App {
@@ -6,6 +7,8 @@ struct AMSTrackingApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     #endif
     @StateObject private var store = Store.shared
+
+    init() { UNUserNotificationCenter.current().delegate = NotificationTaps.shared }
 
     var body: some Scene {
         // Nothing may be added to the view directly inside WindowGroup: macOS remembers windows by that

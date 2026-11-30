@@ -434,6 +434,21 @@ struct DeviceSettings: Codable, Equatable {
     var badge = false
     /// The reminder was switched off because notifications were turned off in iPhone Settings.
     var lostPermission = false
+    /// The morning check (2.3): at this time, a notification when yesterday still has something open.
+    var morningOn = false
+    var morningTime = "08:00"
+
+    init() {}
+    /// Settings saved by an earlier version (without the 2.3 keys) still load.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        reminderOn = try c.decodeIfPresent(Bool.self, forKey: .reminderOn) ?? false
+        reminderTime = try c.decodeIfPresent(String.self, forKey: .reminderTime) ?? "20:00"
+        badge = try c.decodeIfPresent(Bool.self, forKey: .badge) ?? false
+        lostPermission = try c.decodeIfPresent(Bool.self, forKey: .lostPermission) ?? false
+        morningOn = try c.decodeIfPresent(Bool.self, forKey: .morningOn) ?? false
+        morningTime = try c.decodeIfPresent(String.self, forKey: .morningTime) ?? "08:00"
+    }
 
     private static let key = "deviceSettings"
     static func load(from defaults: UserDefaults = .standard) -> DeviceSettings {

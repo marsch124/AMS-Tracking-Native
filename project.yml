@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.2"
-    CURRENT_PROJECT_VERSION: "26"
+    MARKETING_VERSION: "2.3"
+    CURRENT_PROJECT_VERSION: "27"
 packages:
   # The shared AMS icon hub (SVG path reader), pinned to one commit so a hub change never arrives by surprise.
   AMSIcons:

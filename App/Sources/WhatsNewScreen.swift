@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.2"]
+    @State private var open: Set<String> = ["2.3"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.2" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,26 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native22, native21, native] + web
+    static let all: [Release] = [native23, native22, native21, native] + web
+
+    static let native23 = Release(version: "2.3", date: "30 Nov 2026",
+        tagline: "New: “Fill in Yesterday” in the icon menu, and a Morning check that tells you what you missed.",
+        bullets: [
+        "Press and hold the Tracking icon (iPhone and iPad): there is a new entry “Fill in Yesterday”, with the line “Tick off what you missed” and a small arrow that turns back. A tap opens Today straight in Yesterday mode, with the purple band.",
+        "The entry is always in the menu. The menu cannot know in advance whether yesterday is complete. When nothing is open, the purple band simply shows nothing open.",
+        "The menu order now: Start or Stop Fasting (only with a fasting habit), then Next: … (or Today, “All done today”), then Fill in Yesterday, then Add Habit, then Last Week.",
+        "Before: Fasting, Next, Add Habit, Last Week. Now: Fasting, Next, Fill in Yesterday, Add Habit, Last Week.",
+        "iOS shows at most four entries. So when you have a fasting habit, Add Habit is left out of the menu. Adding a habit is still the + Add button in the app. Without a fasting habit, all four fit.",
+        "New in Settings, next to Daily reminder: “Morning check”. It has a switch and a time, 08:00 to begin with. It is set on each device on its own, and it is off until you switch it on. It asks to allow notifications, like the daily reminder.",
+        "At that time the Morning check sends a notification only when yesterday still has something open, for example “Yesterday 2 still open: Reading, Workout”. The title is “AMS Tracking”. When yesterday was complete, nothing comes.",
+        "Tap the notification: Today opens in Yesterday mode, so you can tick off what you missed at once.",
+        "The note under the row says: “Every day at 08:00 when yesterday has something open — a tap opens yesterday.” The time in the note follows the time you pick.",
+        "It is planned like the daily reminder: the next 30 days, planned again whenever you open the app or tick something. No server is involved. If the app is not opened for 30 days, the checks stop until you open it again.",
+        "Messages: “Morning check on — every day at 08:00” when you switch it on, and “Morning check moved to 08:30” when you change the time.",
+        "Mac: the Morning check works there too, in Settings. The icon menu is for iPhone and iPad only.",
+        "Old settings load as before. The Morning check is simply off until you switch it on.",
+        "How it works: the icon-menu part now describes Fill in Yesterday and the new order, and the reminder part has a new item “Morning check”. Signs in this app has a new row in Home Screen icon menu: the arrow that turns back means Fill in Yesterday.",
+        ])
 
     static let native22 = Release(version: "2.2", date: "30 Nov 2026",
         tagline: "New: Yesterday mode. Forgot to log? Fill in yesterday from the Today page.",

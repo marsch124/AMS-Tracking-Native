@@ -148,6 +148,8 @@ struct SettingsScreen: View {
         SettingsGroup(title: "On this device") {
             ReminderRow()
             RowDivider()
+            MorningRow()
+            RowDivider()
             Button(action: toggleBadge) {
                 RowLabel(icon: "sun", title: store.device.badge ? "Hide the count on the app icon" : "Show the count on the app icon")
             }
@@ -285,5 +287,63 @@ struct ReminderRow: View {
         .padding(.vertical, 8).padding(.horizontal, 14)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reminder-row")
+    }
+}
+
+/// The morning check on this device (2.3): switch + time; a notification only when yesterday has something open.
+struct MorningRow: View {
+    @EnvironmentObject var store: Store
+
+    private var timeBinding: Binding<Date> {
+        Binding {
+            let p = store.device.morningTime.split(separator: ":").compactMap { Int($0) }
+            let h = p.count == 2 ? p[0] : 8, m = p.count == 2 ? p[1] : 0
+            return DayKey.calendar.date(bySettingHour: h, minute: m, second: 0, of: DayKey.now) ?? DayKey.now
+        } set: { d in
+            let t = Fmt.clock(d)
+            guard t != store.device.morningTime else { return }
+            store.device.morningTime = t
+            if store.device.morningOn { store.showToast("Morning check moved to \(t)") }
+        }
+    }
+
+    private var onBinding: Binding<Bool> {
+        Binding(get: { store.device.morningOn }, set: { on in
+            if !on { store.device.morningOn = false; return }
+            Task {
+                if await SideEffects.askPermission() {
+                    store.device.lostPermission = false
+                    store.device.morningOn = true
+                    store.showToast("Morning check on — every day at \(store.device.morningTime)")
+                } else {
+                    store.device.morningOn = false
+                    store.device.lostPermission = true
+                }
+            }
+        })
+    }
+
+    private var note: String {
+        if store.device.morningOn { return "Every day at \(store.device.morningTime) when yesterday has something open — a tap opens yesterday." }
+        if store.device.lostPermission { return "Off — notifications were turned off for Tracking in Settings." }
+        return "A nudge in the morning when you forgot to tick something off yesterday."
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 10) {
+                TrackIcon(name: "sunrise", size: 18, color: Ink.yesterday)
+                Toggle(isOn: onBinding) { Text("Morning check").font(.subheadline.weight(.semibold)) }
+                    .accessibilityIdentifier("morning-toggle")
+                DatePicker("Time", selection: timeBinding, displayedComponents: .hourAndMinute)
+                    .labelsHidden().fixedSize()
+                    .accessibilityIdentifier("morning-time")
+            }
+            Text(note).font(.footnote).foregroundStyle(store.device.lostPermission && !store.device.morningOn ? Ink.stale : Ink.dim)
+                .accessibilityIdentifier("morning-note")
+        }
+        .padding(.vertical, 8).padding(.horizontal, 14)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("morning-row")
     }
 }
