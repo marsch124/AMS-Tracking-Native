@@ -83,7 +83,8 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amstracking.tests
-        "TEST_HOST[sdk=macosx*]": $(BUILT_PRODUCTS_DIR)/AMSTracking.app/Contents/MacOS/AMSTracking
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AMS Tracking.app/AMSTracking"
+        "TEST_HOST[sdk=macosx*]": "$(BUILT_PRODUCTS_DIR)/AMS Tracking.app/Contents/MacOS/AMSTracking"
         "BUNDLE_LOADER[sdk=macosx*]": $(TEST_HOST)
   AMSTrackingUITests:
     type: bundle.ui-testing
