@@ -14,7 +14,7 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.3"
+    MARKETING_VERSION: "2.3.1"
     CURRENT_PROJECT_VERSION: "27"
 packages:
   # The shared AMS icon hub (SVG path reader), pinned to one commit so a hub change never arrives by surprise.
@@ -41,8 +41,11 @@ targets:
         com.apple.security.files.user-selected.read-write: true
     settings:
       base:
+        # 1 Dec 2026: the app file reads "AMS Tracking" (with spaces); inside it keeps its old joined name.
+        PRODUCT_NAME: "AMS Tracking"
+        PRODUCT_MODULE_NAME: AMSTracking
+        EXECUTABLE_NAME: AMSTracking
         PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amstracking
-        PRODUCT_NAME: AMSTracking
         # iPhone AND iPad. iPad means all four orientations (upload error 90474).
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

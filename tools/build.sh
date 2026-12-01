@@ -14,4 +14,4 @@ xcodebuild \
   -derivedDataPath "$DD" \
   "${1:-build}"
 echo
-echo "App: $DD/Build/Products/Debug-iphonesimulator/AMSTracking.app"
+echo "App: $DD/Build/Products/Debug-iphonesimulator/AMS Tracking.app"

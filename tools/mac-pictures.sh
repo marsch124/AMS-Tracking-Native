@@ -9,7 +9,7 @@ OUT="${1:-build/shots/mac}"; mkdir -p "$OUT"
 DD="${TMPDIR:-/tmp}/AMSTracking-macpictures"
 xcodegen generate >/dev/null
 xcodebuild -project AMSTracking.xcodeproj -scheme AMSTracking -destination 'platform=macOS' -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" || true
-BIN="$DD/Build/Products/Debug/AMSTracking.app/Contents/MacOS/AMSTracking"
+BIN="$DD/Build/Products/Debug/AMS Tracking.app/Contents/MacOS/AMSTracking"
 [ -x "$BIN" ] || { echo "no Mac app built"; exit 1; }
 swiftc -O tools/winid.swift -o "$DD/winid"
 SHOTS=(

@@ -1,0 +1,7 @@
+Tracking 2.3.1 only renames the Mac app file.
+
+Please check:
+
+1. On the Mac, the app in Applications is called "AMS Tracking" (with a space). Alfred and Spotlight find it under that name.
+2. Your habits, history and settings are all still there.
+3. The iPhone and iPad name is unchanged.

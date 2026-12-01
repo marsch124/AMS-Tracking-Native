@@ -135,3 +135,6 @@ Lean (Martin's rule, 9 Nov 2026): one small data test per rule in `Tests/*Tests.
 - Same release, same round: What's new entry, How it works changes, this specification, `docs/what-to-test/<version>.txt` (at most 3,900 characters), tests.
 - The old web repository's TestFlight job (the Capacitor shell) was **switched off on 26 Nov 2026**; the web app stays published as a web app and is no longer shipped to TestFlight. Version 2.0 build 1 is the first native upload; it supersedes shell build 1.51 under the same app record.
 - Code lives in the GitHub repository (marsch124); commit and push with every release. No personal data in the repository.
+
+## Version 2.3.1 (1 Dec 2026): the Mac file name
+- The Mac app's file is named "AMS Tracking.app" (PRODUCT_NAME, with spaces). Module and executable keep the joined name AMSTracking; bundle ids, the iCloud file, settings and the iPhone/iPad name are unchanged. What's new has a 2.3.1 entry.

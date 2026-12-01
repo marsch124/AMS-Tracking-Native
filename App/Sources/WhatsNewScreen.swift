@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.3"]
+    @State private var open: Set<String> = ["2.3.1"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3.1" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,14 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native23, native22, native21, native] + web
+    static let all: [Release] = [native231, native23, native22, native21, native] + web
+
+    static let native231 = Release(version: "2.3.1", date: "1 Dec 2026",
+        tagline: "On the Mac, the app's file is now called “AMS Tracking”, with spaces.",
+        bullets: [
+        "Changed: the name of the app's file on the Mac. Before: “AMSTracking”, all joined. Now: “AMS Tracking”, with spaces, like your other apps, so Finder, Alfred and Spotlight show it that way.",
+        "Nothing else changes: your habits, your data, your settings and the name on the iPhone and iPad stay the same.",
+        ])
 
     static let native23 = Release(version: "2.3", date: "30 Nov 2026",
         tagline: "New: “Fill in Yesterday” in the icon menu, and a Morning check that tells you what you missed.",
