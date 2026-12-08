@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.3.2"]
+    @State private var open: Set<String> = ["2.4"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3.2" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.4" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,19 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native232, native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native24, native232, native231, native23, native22, native21, native] + web
+
+    static let native24 = Release(version: "2.4", date: "8 Dec 2026",
+        tagline: "New: other apps can open Tracking, and a “Back to Walk Through” button brings you home again.",
+        bullets: [
+        "New: Tracking now answers two links. “amstracking://today” opens Tracking on Today. “amstracking://yesterday” opens Today in Yesterday mode, with the purple “Filling in yesterday” band. Before: these links did nothing, so AMS Walk Through's “Test all links” showed Tracking as not answering. Now: it answers, and the steps in Walk Through that open Tracking work.",
+        "Any other address that starts with “amstracking://” opens Today. If a page or a form was open, it closes first, so you always land on Today.",
+        "New: a small button “Back to Walk Through”, in full colour, with an arrow that turns back. It shows at the top of Today on iPhone and iPad, only when Tracking was opened by one of these links less than 10 minutes ago.",
+        "A tap on the button opens Walk Through, which ticks the step it was waiting for, and the button goes away. It also goes away by itself after 10 minutes. Before: no such button. Now: one tap takes you back to where you were in the walk-through.",
+        "On the Mac the button never shows; the links open the app there too.",
+        "How it works: a new line about opening Tracking from Walk Through, and the new button in “Signs in this app”.",
+        "Nothing else changes: your habits, your data and your settings stay the same.",
+        ])
 
     static let native232 = Release(version: "2.3.2", date: "8 Dec 2026",
         tagline: "New: How it works starts with a line that opens this app's course.",

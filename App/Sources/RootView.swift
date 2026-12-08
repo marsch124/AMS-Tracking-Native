@@ -64,6 +64,8 @@ final class Nav: ObservableObject {
     /// The Today page works on yesterday (2.2). Ends with "Back to today", when yesterday is complete,
     /// or when the app goes to the background.
     @Published var yesterday = false
+    /// 2.4: Tracking was opened by a Walk Through link → "Back to Walk Through" shows on Today for 10 minutes.
+    @Published var walkBack = WalkLinks.showsBack(openedAt: WalkLinks.openedAt)
 
     func open(habit id: String, day: String? = nil) {
         focusDay = day
@@ -123,7 +125,10 @@ struct RootView: View {
         .preferredColorScheme(scheme)
         .tint(Ink.accent)
         .onChange(of: phase) { _, p in
-            if p == .active { store.syncNow(); applyPendingQuickAction() }
+            if p == .active {
+                store.syncNow(); applyPendingQuickAction()
+                nav.walkBack = WalkLinks.showsBack(openedAt: WalkLinks.openedAt)
+            }
             if p == .background {
                 nav.yesterday = false
                 store.saveNow()
@@ -131,6 +136,12 @@ struct RootView: View {
                 QuickActions.refresh(store.data)   // "Next: …" stays right across midnight
                 #endif
             }
+        }
+        .onOpenURL { url in
+            // 2.4: amstracking://today and amstracking://yesterday (AMS Walk Through opens them).
+            // On iPhone and iPad the scene delegate receives them instead (Fasting.swift); this serves the Mac.
+            guard let type = WalkLinks.target(url) else { return }
+            openFromMenu(type)
         }
         .onReceive(QuickNav.shared.$request) { r in
             guard let r else { return }
@@ -146,6 +157,9 @@ struct RootView: View {
 
     /// The icon menu's page-opening entries (2.1).
     private func openFromMenu(_ type: String) {
+        #if os(iOS)
+        nav.walkBack = WalkLinks.showsBack(openedAt: WalkLinks.openedAt)
+        #endif
         if type == QuickActions.addItem {
             if case .addHabit? = nav.sheet { return }
             if nav.sheet != nil {
@@ -165,6 +179,7 @@ struct RootView: View {
             nav.open(.lastWeek)
         } else if type == QuickActions.todayItem {
             if nav.wide { nav.section = .today }
+            nav.yesterday = false
         } else if type == QuickActions.yesterdayItem {
             if nav.wide { nav.section = .today }
             nav.yesterday = true

@@ -215,6 +215,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         if let item = options.shortcutItem { MainActor.assumeIsolated { QuickActions.pending = item.type } }
+        // 2.4: a Walk Through link that launched the app (this scene delegate hides it from SwiftUI's onOpenURL).
+        if let url = options.urlContexts.first?.url, let type = WalkLinks.target(url) {
+            MainActor.assumeIsolated { WalkLinks.openedAt = Date(); QuickActions.pending = type }
+        }
         let c = UISceneConfiguration(name: nil, sessionRole: session.role)
         c.delegateClass = SceneDelegate.self
         return c
@@ -226,6 +230,12 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
                      completionHandler: @escaping (Bool) -> Void) {
         MainActor.assumeIsolated { QuickActions.handle(shortcutItem.type) }
         completionHandler(true)
+    }
+
+    /// 2.4: amstracking://today and amstracking://yesterday while the app is already running.
+    func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        guard let url = contexts.first?.url, let type = WalkLinks.target(url) else { return }
+        MainActor.assumeIsolated { WalkLinks.openedAt = Date(); QuickNav.shared.request = type }
     }
 }
 #endif

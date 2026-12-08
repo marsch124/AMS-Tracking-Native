@@ -149,6 +149,10 @@ private func forkAndKnife() -> AnyView {
 private func backArrow() -> AnyView {
     AnyView(Image("QuickYesterday").renderingMode(.template).resizable().scaledToFit().frame(width: 20, height: 20).foregroundStyle(Ink.text))
 }
+private func backToWalk() -> AnyView {
+    AnyView(Image(systemName: "arrow.uturn.backward").font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+        .frame(width: 34, height: 22).background(Capsule().fill(Ink.accent)))
+}
 private func yesterdayBand() -> AnyView {
     AnyView(RoundedRectangle(cornerRadius: 6).fill(Ink.yesterday).frame(width: 34, height: 14))
 }
@@ -167,6 +171,7 @@ enum SignList {
             SignRow(name: "Small dot next to a name", meaning: "today has a note. Tap it to read it. In the calendar, a small dot under a day also means a note.", mark: dot(Ink.accent, size: 8)),
             SignRow(name: "Pencil", meaning: "edit a habit, or turn on note mode in the calendar.", mark: icon("pencil")),
             SignRow(name: "Purple band and outline", meaning: "Yesterday mode: you are filling in yesterday, not today. The purple band, outline and button always mean yesterday. “Yesterday · 2 open” in purple at the top of Today says how many habits of yesterday are still open.", mark: yesterdayBand()),
+            SignRow(name: "Arrow turning back, “Back to Walk Through”", meaning: "a small full-colour button at the top of Today (iPhone and iPad). It shows for 10 minutes after Walk Through opened Tracking. A tap goes back to Walk Through, which ticks the step it was waiting for.", mark: backToWalk()),
             SignRow(name: "Words under the floating bar (iPhone)", meaning: "the three buttons at the bottom of Today carry their words: Stats, Add, Settings — so no mark is left to guess.", mark: word("Stats")),
         ]),
         SignGroup(title: "Moving things", rows: [
@@ -254,6 +259,9 @@ enum GuideContent {
             GuideItem(lead: "Add Habit", text: "a plus. It opens the new-habit form. Nothing is made until you tap Save."),
             GuideItem(lead: "Last Week", text: "a light bulb. It opens the Last week page."),
             GuideItem(lead: "What acts at once", text: "only the two fasting entries. The others just open a page."),
+            GuideItem(lead: "Opened from Walk Through", text: "the links amstracking://today and amstracking://yesterday open Tracking on Today, or on Today in Yesterday mode."),
+            GuideItem(lead: "Back to Walk Through", text: "for 10 minutes after such a link, a small button at the top of Today (iPhone and iPad) takes you back."),
+            GuideItem(lead: "What the button does", text: "a tap opens Walk Through, which ticks its waiting step, and the button goes away."),
             GuideItem(lead: "Siri", text: "nothing to set up. Say “Hey Siri, start fasting in Tracking” or “stop fasting in Tracking” (“start a fast in Tracking” and “end my fast in Tracking” work too). Siri changes your data directly and answers out loud without opening the app, for example “Fast started at 20:13. Goal 16 h, until 12:13.” or “Fast ended after 16 h 5 min. Goal of 16 h met.” Start while a fast runs: “You are already fasting, since 20:13.” Stop with none running: “No fast is running.”"),
             GuideItem(lead: "Shortcuts and Spotlight", text: "Start Fasting and Stop Fasting appear by themselves in the Shortcuts app under Tracking — put them in your own shortcuts, on the Action button, or find them in Spotlight. To say only “Hey Siri, start fasting”, add the Tracking action in Shortcuts and name the shortcut “Start Fasting” (the same for Stop Fasting)."),
             GuideItem(lead: "On the Mac", text: "Siri and Shortcuts work too, with the same two actions."),

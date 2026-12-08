@@ -1,0 +1,23 @@
+Tracking 2.4 can be opened by AMS Walk Through, and has a "Back to Walk Through" button.
+
+iPhone and iPad, please try these:
+
+1. Open AMS Walk Through and go to a step that opens Tracking. Tap it. Tracking should open on Today.
+
+2. At the top of Today a small full-colour button "Back to Walk Through" (an arrow that turns back) should show.
+
+3. Tap it. Walk Through opens, the waiting step is ticked, and the button is gone when you return to Tracking.
+
+4. Try a step that opens Yesterday. Today should open with the purple "Filling in yesterday" band.
+
+5. Open a page or form in Tracking first, then use a link from Walk Through: it should close and land on Today.
+
+6. In Walk Through, "Test all links": Tracking should now answer.
+
+7. Open Tracking yourself (icon): the button should not show. After a link it goes away by itself after 10 minutes.
+
+8. How it works: new lines under "Siri, Shortcuts and the icon menu", and a new row in Signs in this app.
+
+Mac: nothing new to try, except that the links open the app. The button never shows there.
+
+Please tell me about: a link that opens the wrong page, a button that shows when it should not (or stays), a tap that does not tick the step in Walk Through.

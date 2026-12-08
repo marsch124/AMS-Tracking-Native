@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.3.2"
-    CURRENT_PROJECT_VERSION: "28"
+    MARKETING_VERSION: "2.4"
+    CURRENT_PROJECT_VERSION: "29"
 packages:
   # The shared AMS icon hub (SVG path reader), pinned to one commit so a hub change never arrives by surprise.
   AMSIcons:
@@ -63,6 +63,11 @@ targets:
         # Lifestyle, NOT Food & Drink: with that category TestFlight refused every Mac install (Shopping, builds 1-4).
         LSApplicationCategoryType: public.app-category.lifestyle
         ITSAppUsesNonExemptEncryption: false
+        # 2.4: links for AMS Walk Through — amstracking://today, amstracking://yesterday.
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.marsch124.amstracking
+            CFBundleURLSchemes: [amstracking]
+        LSApplicationQueriesSchemes: [amswalk]
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

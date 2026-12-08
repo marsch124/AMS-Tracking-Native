@@ -14,6 +14,9 @@ struct TodayScreen: View {
         let openYesterday = SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).count
         ScrollView {
             VStack(spacing: 0) {
+                #if os(iOS)
+                if nav.walkBack { WalkBackButton().padding(.bottom, 8) }
+                #endif
                 if !habits.isEmpty { YesterdayBar(open: openYesterday).padding(.bottom, 10) }
                 if habits.isEmpty {
                     EmptyToday()
@@ -68,6 +71,36 @@ struct TodayScreen: View {
         }
     }
 }
+
+#if os(iOS)
+/// 2.4: shown for 10 minutes after AMS Walk Through opened Tracking by link. A tap goes back to
+/// Walk Through (amswalk://done), which ticks its waiting step.
+private struct WalkBackButton: View {
+    @EnvironmentObject var nav: Nav
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        HStack {
+            Button {
+                WalkLinks.openedAt = nil
+                nav.walkBack = false
+                openURL(WalkLinks.backURL)
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "arrow.uturn.backward").font(.caption.weight(.bold))
+                    Text("Back to Walk Through").font(.subheadline.weight(.semibold))
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(Capsule().fill(Ink.accent))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("btn-back-to-walk")
+            Spacer()
+        }
+    }
+}
+#endif
 
 /// The top of the Today page: a small "Yesterday" button, or — in Yesterday mode — the purple band
 /// "Filling in yesterday · Sun 29 Nov" with a full-colour "Back to today".
