@@ -21,6 +21,18 @@ struct GuideScreen: View {
     var body: some View {
         Page(id: "screen-guide") {
             PageTitle(title: "How it works", subtitle: "Tap a topic to open it")
+            if let url = URL(string: "https://claude.ai/artifact/SnQp9wQLrdGd9eCYsJzADQ") {
+                Link(destination: url) {
+                    HStack(spacing: 10) {
+                        Text("Course: learn it with a practice screen").font(.headline.weight(.bold)).foregroundStyle(Ink.accent)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 18).fill(Ink.surface))
+                }
+                .accessibilityIdentifier("guide-course")
+            }
             ForEach(GuideContent.topics) { t in topic(t) }
             signsTopic
         }

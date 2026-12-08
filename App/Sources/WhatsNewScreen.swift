@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.3.1"]
+    @State private var open: Set<String> = ["2.3.2"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3.1" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.3.2" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,14 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native232, native231, native23, native22, native21, native] + web
+
+    static let native232 = Release(version: "2.3.2", date: "8 Dec 2026",
+        tagline: "New: How it works starts with a line that opens this app's course.",
+        bullets: [
+        "New: How it works starts with a line, “Course: learn it with a practice screen”. A tap opens this app's course in the browser: a practice screen where you try every part without touching your own data.",
+        "Before: How it works began straight with the topics. Now: the course line is first, then the topics as before. Nothing else changes.",
+        ])
 
     static let native231 = Release(version: "2.3.1", date: "1 Dec 2026",
         tagline: "On the Mac, the app's file is now called “AMS Tracking”, with spaces.",

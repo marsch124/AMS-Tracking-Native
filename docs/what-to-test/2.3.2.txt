@@ -1,0 +1,6 @@
+Tracking 2.3.2 adds a course line to How it works.
+
+Please check:
+
+1. Settings > How it works: the first line reads "Course: learn it with a practice screen" and opens the course in the browser.
+2. Everything else in How it works is as before.
