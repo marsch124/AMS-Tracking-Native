@@ -66,6 +66,8 @@ final class Nav: ObservableObject {
     @Published var yesterday = false
     /// 2.4: Tracking was opened by a Walk Through link → "Back to Walk Through" shows on Today for 10 minutes.
     @Published var walkBack = WalkLinks.showsBack(openedAt: WalkLinks.openedAt)
+    /// 2.5: seconds left before Tracking goes back to Walk Through by itself (nil = not counting).
+    @Published var walkCountdown: Int?
 
     func open(habit id: String, day: String? = nil) {
         focusDay = day
@@ -170,6 +172,7 @@ struct RootView: View {
         }
         nav.sheet = nil
         if !nav.wide { nav.path = [] }
+        if type == QuickActions.todayItem || type == QuickActions.yesterdayItem { nav.selectedHabit = nil }   // 2.5: iPad shows Today alone
         if type.hasPrefix(QuickActions.nextPrefix) {
             let id = String(type.dropFirst(QuickActions.nextPrefix.count))
             guard store.data.habit(id) != nil else { return }
@@ -182,7 +185,10 @@ struct RootView: View {
             nav.yesterday = false
         } else if type == QuickActions.yesterdayItem {
             if nav.wide { nav.section = .today }
-            nav.yesterday = true
+            if SideEffects.openToday(store.data, day: DayKey.add(DayKey.now, days: -1)).isEmpty {
+                nav.yesterday = false
+                store.showToast("Yesterday is complete", action: "")   // 2.5: nothing to fill in, so Today stays
+            } else { nav.yesterday = true }
         }
     }
 

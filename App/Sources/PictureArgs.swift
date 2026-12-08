@@ -23,7 +23,8 @@ enum PictureArgs {
             #endif
         }
         if args.contains("-yesterday") { nav.yesterday = true }   // 2.2: Today in Yesterday mode
-        if args.contains("-walkBack") { nav.walkBack = true }     // 2.4: as if Walk Through opened Tracking
+        if args.contains("-walkBack") { WalkLinks.openedAt = Date(); nav.walkBack = true }     // 2.4: as if Walk Through opened Tracking
+        if args.contains("-walkCountdown") { WalkLinks.openedAt = Date(); nav.walkBack = true; nav.walkCountdown = 30 }   // 2.5: the going-back count (held long for a picture)
         switch value("-sheet") {
         case "add": nav.sheet = .addHabit(prefill: nil)
         case "settings": nav.sheet = .settings

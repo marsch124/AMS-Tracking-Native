@@ -252,6 +252,7 @@ enum SideEffects {
         #endif
         let data = store.data
         let device = store.device
+        WalkGlance.write(data)   // 2.5: Walk Through's Habits figure
         planWork?.cancel()
         planWork = Task {
             try? await Task.sleep(nanoseconds: 400_000_000)

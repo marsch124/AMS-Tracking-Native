@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.4"]
+    @State private var open: Set<String> = ["2.5"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.4" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.5" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,21 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native24, native232, native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native25, native24, native232, native231, native23, native22, native21, native] + web
+
+    static let native25 = Release(version: "2.5", date: "8 Dec 2026",
+        tagline: "New: Walk Through shows how many habits are done, and Tracking goes back to Walk Through by itself.",
+        bullets: [
+        "New: Tracking tells AMS Walk Through how today is going, e.g. “4 of 6” with “Open: Workout, Reading” underneath. Walk Through shows it on its Habits tile and on its Tracking step. Before: the tile said only “Habits · Open”. Now: you see the count and what is still open before you even go in.",
+        "New: when every habit of today is done, Walk Through's Tracking step ticks itself, with no need to open Tracking at all.",
+        "New: opened from Walk Through, Tracking goes back by itself. When you tick the last open habit, the blue button counts down: “Back to Walk Through in 3, 2, 1”. Then Walk Through opens and ticks the step. “Stay” next to it stops the countdown, and you stay in Tracking.",
+        "The same in Yesterday mode: once yesterday is complete, Tracking says so and goes back to Walk Through after 3 seconds.",
+        "Changed: the link for yesterday when yesterday has nothing open. Before: it opened the purple band with nothing in it. Now: Today stays, with a short note “Yesterday is complete”.",
+        "Fixed: “Back to Walk Through” now hides itself after its 10 minutes, even while Today stays on screen. Before: it stayed until you left the app.",
+        "Fixed: if Walk Through doesn't open (say it isn't on this phone), the button stays and a note says “Walk Through didn't open”. Before: the button just went away and nothing happened.",
+        "Fixed on the iPad: a link from Walk Through now shows Today on its own. Before: a habit page that was open stayed open next to it.",
+        "How it works and “Signs in this app” describe the countdown and the Stay button.",
+        ])
 
     static let native24 = Release(version: "2.4", date: "8 Dec 2026",
         tagline: "New: other apps can open Tracking, and a “Back to Walk Through” button brings you home again.",

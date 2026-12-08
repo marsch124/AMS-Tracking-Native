@@ -1,0 +1,19 @@
+Tracking 2.5: Walk Through sees your habit count, and Tracking goes back to Walk Through by itself.
+
+iPhone and iPad, please try these (with Walk Through 0.5):
+
+1. In Walk Through, look at the Habits tile and the Tracking step: they should say e.g. "4 of 6" and "Open: Workout, Reading".
+
+2. Start a walk-through and open the Tracking step. Tick the last open habit. The blue button should count "Back to Walk Through in 3, 2, 1" and then Walk Through opens with the step ticked.
+
+3. Do it again, but tap "Stay": the countdown stops and you stay in Tracking.
+
+4. With every habit of today done, Walk Through's Tracking step should tick itself.
+
+5. In the morning, the Tracking step opens Yesterday. With nothing open yesterday you stay on Today with "Yesterday is complete".
+
+6. Leave Tracking on Today for more than 10 minutes after a link: the button should go away by itself.
+
+Mac: nothing new to try.
+
+Please tell me about: a wrong count in Walk Through, a countdown that starts when it should not, a step that does not tick.

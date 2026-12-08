@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.4"
-    CURRENT_PROJECT_VERSION: "29"
+    MARKETING_VERSION: "2.5"
+    CURRENT_PROJECT_VERSION: "30"
 packages:
   # The shared AMS icon hub (SVG path reader), pinned to one commit so a hub change never arrives by surprise.
   AMSIcons:
@@ -33,8 +33,8 @@ targets:
     entitlements:
       path: App/Config/AMSTracking.entitlements
       properties:
-        com.apple.developer.icloud-container-identifiers: [iCloud.io.github.marsch124.amstracking]
-        com.apple.developer.ubiquity-container-identifiers: [iCloud.io.github.marsch124.amstracking]
+        com.apple.developer.icloud-container-identifiers: [iCloud.io.github.marsch124.amstracking, iCloud.com.schabbauer.AMSWalkThrough]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.io.github.marsch124.amstracking, iCloud.com.schabbauer.AMSWalkThrough]
         com.apple.developer.icloud-services: [CloudDocuments]
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true

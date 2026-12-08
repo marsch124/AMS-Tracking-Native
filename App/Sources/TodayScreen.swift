@@ -62,11 +62,16 @@ struct TodayScreen: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .newHabit)) { _ in nav.sheet = .addHabit(prefill: nil) }
+        .onChange(of: SideEffects.openToday(store.data).count) { before, now in
+            // 2.5: opened from Walk Through and today's last open habit is ticked → back in 3 s (Stay keeps him here).
+            if nav.walkBack && !nav.yesterday && before > 0 && now == 0 { nav.walkCountdown = 3 }
+        }
         .onChange(of: openYesterday) { before, now in
             // The last open habit of yesterday got done or skipped: back to today by itself.
             if nav.yesterday && before > 0 && now == 0 {
                 withAnimation(.easeOut(duration: 0.2)) { nav.yesterday = false }
                 store.showToast("Yesterday is complete", action: "")
+                if nav.walkBack { nav.walkCountdown = 3 }   // 2.5: opened from Walk Through → back in 3 s
             }
         }
     }
@@ -74,21 +79,20 @@ struct TodayScreen: View {
 
 #if os(iOS)
 /// 2.4: shown for 10 minutes after AMS Walk Through opened Tracking by link. A tap goes back to
-/// Walk Through (amswalk://done), which ticks its waiting step.
-private struct WalkBackButton: View {
+/// Walk Through (amswalk://done), which ticks its waiting step. 2.5: it hides itself after the 10 minutes,
+/// says so when Walk Through does not open, and goes back by itself 3 s after the last open habit is ticked.
+struct WalkBackButton: View {
     @EnvironmentObject var nav: Nav
+    @EnvironmentObject var store: Store
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        HStack {
-            Button {
-                WalkLinks.openedAt = nil
-                nav.walkBack = false
-                openURL(WalkLinks.backURL)
-            } label: {
+        HStack(spacing: 8) {
+            Button { goBack() } label: {
                 HStack(spacing: 5) {
                     Image(systemName: "arrow.uturn.backward").font(.caption.weight(.bold))
-                    Text("Back to Walk Through").font(.subheadline.weight(.semibold))
+                    Text(nav.walkCountdown.map { "Back to Walk Through in \($0)" } ?? "Back to Walk Through")
+                        .font(.subheadline.weight(.semibold)).monospacedDigit()
                 }
                 .foregroundStyle(.white)
                 .padding(.horizontal, 12).padding(.vertical, 6)
@@ -96,7 +100,33 @@ private struct WalkBackButton: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("btn-back-to-walk")
+            if nav.walkCountdown != nil {
+                Button("Stay") { nav.walkCountdown = nil }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Ink.accent)
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("btn-stay-in-tracking")
+            }
             Spacer()
+        }
+        .task(id: nav.walkCountdown) {
+            if let n = nav.walkCountdown {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard nav.walkCountdown == n else { return }
+                if n <= 1 { nav.walkCountdown = nil; goBack() } else { nav.walkCountdown = n - 1 }
+            } else {
+                // The 10 minutes ran out while Today stayed on screen.
+                while !Task.isCancelled {
+                    try? await Task.sleep(nanoseconds: 20_000_000_000)
+                    if !WalkLinks.showsBack(openedAt: WalkLinks.openedAt) { nav.walkBack = false; return }
+                }
+            }
+        }
+    }
+
+    private func goBack() {
+        openURL(WalkLinks.backURL) { ok in
+            if ok { WalkLinks.openedAt = nil; nav.walkBack = false; nav.walkCountdown = nil }
+            else { nav.walkCountdown = nil; store.showToast("Walk Through didn't open. Is it on this \(UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone")?", action: "") }
         }
     }
 }
