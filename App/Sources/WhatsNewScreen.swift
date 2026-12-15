@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.5"]
+    @State private var open: Set<String> = ["2.6"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.5" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.6" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,21 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native25, native24, native232, native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native26, native25, native24, native232, native231, native23, native22, native21, native] + web
+
+    static let native26 = Release(version: "2.6", date: "15 Dec 2026",
+        tagline: "How it works is now pictures of the real screens with short lines, read in a minute.",
+        bullets: [
+        "Changed: How it works. Before: 11 topics you opened one by one, with 76 paragraphs of text and no pictures. Now: 18 parts in one page, 15 of them with a picture of the real screen and 3 with lines only, 99 short lines of one sentence each.",
+        "New: 30 pictures, each part by day and by night; the guide shows the one that matches your phone. Every value in them is made up.",
+        "New: numbered circles on the busy pictures. The line with the same number says what that spot does.",
+        "New: tap a picture (or “Tap to see it bigger” under it) to see it bigger, with its lines. On the iPhone pinch or double-tap to go closer. Done closes it; on the Mac Escape does too. On the iPad it fills the screen.",
+        "New parts with pictures: Today, weekly targets and notes, habits with several parts, the fasting card, a fasting habit's page, filling in yesterday, a habit's page, the year in squares, adding a habit, Stats, Last week, Aspirations, Settings (two parts) and Back to Walk Through.",
+        "Parts with lines only (there is no screen to show): iPhone, iPad and Mac; moving in and spreadsheets; Siri, Shortcuts and the icon menu.",
+        "Kept: the Course line at the very top, and “Signs in this app” at the end. Signs: before 35, now 36 — new: the numbered circle on a guide picture.",
+        "On the iPad and the Mac a picture stands beside its lines.",
+        "Nothing else changed: your habits, ticks and settings are exactly as they were.",
+        ])
 
     static let native25 = Release(version: "2.5", date: "8 Dec 2026",
         tagline: "New: Walk Through shows how many habits are done, and Tracking goes back to Walk Through by itself.",

@@ -1,0 +1,19 @@
+Tracking 2.6: How it works is now pictures of the real screens with short lines.
+
+iPhone and iPad, please try these:
+
+1. Settings > How it works. The Course line is still at the top. Then 18 parts follow, most with a picture of the screen and a few short lines.
+
+2. Numbered circles on a picture match the numbered lines under it.
+
+3. Tap a picture (or "Tap to see it bigger"): it opens bigger with its lines. Pinch or double-tap to go closer. Done closes it. On the iPad it fills the screen.
+
+4. Switch your phone to dark mode: the pictures turn dark too.
+
+5. At the end, "Signs in this app" opens with Show; the last sign is the numbered circle.
+
+Mac: Settings > How it works; the pictures stand beside their lines. A click on a picture opens it bigger; Escape closes it.
+
+Nothing else changed: your habits and settings stay as they were.
+
+Please tell me about: a circle in the wrong place, a line that does not match its picture, a picture that does not follow day or night.

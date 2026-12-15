@@ -22,6 +22,23 @@ final class DocsUITests: XCTestCase {
         XCTAssertTrue(element(app, "signs").exists)
     }
 
+    /// 2.6: the picture guide — the first part is found by its identifier, its picture opens bigger, Done closes it.
+    func testPictureGuideOpensBigger() {
+        let app = launch()
+        XCTAssertTrue(element(app, "settings").waitForExistence(timeout: 10))
+        element(app, "settings").tap()
+        let link = element(app, "btn-guide")
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        link.tap()
+        XCTAssertTrue(element(app, "guide-part-today").waitForExistence(timeout: 5))
+        let picture = element(app, "guidePicture-today")
+        XCTAssertTrue(picture.waitForExistence(timeout: 5))
+        picture.tap()
+        XCTAssertTrue(element(app, "guideViewer").waitForExistence(timeout: 5))
+        element(app, "guideViewerDone").firstMatch.tap()
+        XCTAssertTrue(element(app, "guide-part-today").waitForExistence(timeout: 5))
+    }
+
     func testWhatsNewShowsVersion20() {
         let app = launch()
         XCTAssertTrue(element(app, "settings").waitForExistence(timeout: 10))

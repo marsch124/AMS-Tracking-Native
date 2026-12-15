@@ -105,7 +105,9 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if wide { WideRoot() } else { PhoneRoot() }
+            // 2.6 pictures only (-uiTesting -guidePage): How it works on its own, to look at it without taps.
+            if PictureArgs.guidePage { NavigationStack { GuideScreen() } }
+            else if wide { WideRoot() } else { PhoneRoot() }
         }
         .environmentObject(nav)
         .onAppear { nav.wide = wide }
