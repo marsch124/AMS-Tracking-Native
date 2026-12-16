@@ -1,0 +1,5 @@
+Tracking 2.7.1: the No complaining card shows Stop Complaining's run.
+
+1. With the No complaining habit (Settings > From other apps), open Stop Complaining, then Tracking.
+2. On Today the No complaining card shows "Stop Complaining: N/21" under its streak.
+3. With iCloud off, the Run line is gone and Settings says why in amber.

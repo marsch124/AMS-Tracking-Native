@@ -202,6 +202,7 @@ enum SignList {
         SignGroup(title: "Colours and warnings", rows: [
             SignRow(name: "Amber text", meaning: "something is out of date or needs a look: iCloud is not in step, a fast running past 24 hours (“still fasting? tap timer to fix”), or an aspiration with nothing running under it, or Stop Complaining's count could not be read.", mark: word("Amber", Ink.stale)),
             SignRow(name: "“Ticks itself from AMS Stop Complaining”", meaning: "on the No complaining habit's page: this habit is ticked for you, the morning after each complaint-free day. You can still tick or untick by hand.", mark: icon("chat", Color(hex: "#0e9f8e"))),
+            SignRow(name: "“Stop Complaining: 7/21” on a card", meaning: "the No complaining habit only: Stop Complaining's run towards 21 complaint-free days. The streak above it counts ticks in Tracking.", mark: word("7/21", Ink.dim)),
             SignRow(name: "Number on the app icon", meaning: "scheduled habits still open today, if you switched it on in Settings. On this device only; on the Mac it is on the Dock icon.", mark: badge()),
             SignRow(name: "Red button text or red Delete", meaning: "it removes something for good. Undo bars and the blue word “Undo” take back the last step for a few seconds.", mark: word("Delete", Ink.danger)),
             SignRow(name: "Blue", meaning: "the colour of buttons and links. A habit's own colour always means that habit.", mark: dot(Ink.accent, size: 16)),

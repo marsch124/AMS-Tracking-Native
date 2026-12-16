@@ -471,6 +471,10 @@ struct HabitCard: View {
                 let n = habit.currentStreak()
                 HStack(spacing: 3) { number("\(n)", color); Flame(color: color) }
                 label(n == 1 ? "day" : "days")
+                if ComplaintsLink.isLinked(habit), !nav.yesterday, let run = store.complaints.run {
+                    Text("Stop Complaining: " + run.replacingOccurrences(of: " of ", with: "/")).font(.system(size: 10.5, weight: .bold)).foregroundStyle(Ink.dim)
+                        .accessibilityIdentifier("complaints-run")
+                }
             case .weekly:
                 let count = habit.weekDoneCount(DayKey.weekStartKey(today))
                 let met = count >= habit.weeklyTarget

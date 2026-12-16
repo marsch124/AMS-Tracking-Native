@@ -177,6 +177,7 @@ enum GuideContent {
             .plain("Settings › From other apps › Add the No complaining habit makes the habit once."),
             .plain("Each time Tracking opens, it reads Stop Complaining's count and ticks every complaint-free day it has not ticked yet."),
             .plain("A day counts once it is over, so yesterday is ticked the next morning, never today."),
+            .plain("On Today its card shows “Stop Complaining: 7/21” under the streak: Stop Complaining's own count towards 21 days."),
             .plain("A complaint never unticks a day, and a day you untick by hand stays unticked."),
             .plain("If the count cannot be read, Settings and the habit's page say why, in amber."),
         ]),

@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.7"]
+    @State private var open: Set<String> = ["2.7.1"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.7" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.7.1" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,15 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native27, native26, native25, native24, native232, native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native271, native27, native26, native25, native24, native232, native231, native23, native22, native21, native] + web
+
+    static let native271 = Release(version: "2.7.1", date: "16 Dec 2026",
+        tagline: "The No complaining card shows Stop Complaining's run.",
+        bullets: [
+        "New: on Today, the No complaining card shows “Stop Complaining: 7/21” under its streak: Stop Complaining's run towards 21 days. Before: only the streak in days. The streak counts ticks in Tracking; the run is Stop Complaining's own count. It hides when the count is more than a day and a half old, and in Yesterday mode.",
+        "Ready for a later Stop Complaining: when it writes the day its count belongs to, Tracking uses that day. Before and still until then: the day comes from the time the count was saved, on this device's clock.",
+        "Nothing else changed.",
+        ])
 
     static let native27 = Release(version: "2.7", date: "16 Dec 2026",
         tagline: "New: a No complaining habit that ticks itself from AMS Stop Complaining.",

@@ -155,6 +155,11 @@ Lean (Martin's rule, 9 Nov 2026): one small data test per rule in `Tests/*Tests.
 - The old web repository's TestFlight job (the Capacitor shell) was **switched off on 26 Nov 2026**; the web app stays published as a web app and is no longer shipped to TestFlight. Version 2.0 build 1 is the first native upload; it supersedes shell build 1.51 under the same app record.
 - Code lives in the GitHub repository (marsch124); commit and push with every release. No personal data in the repository.
 
+## Version 2.7.1 (16 Dec 2026): run on the card, local day
+- Today card of the linked habit (daily stat): small dim "Stop Complaining: N/21" (only when the last read is fresh, not in Yesterday mode) under "days" (`complaints-run`) when the last read was ok or old and started. Not shown on problems.
+- Optional `day` ("YYYY-MM-DD", local) in complaints.json wins over the day of `updated` (`Glance.countDay`); an invalid day falls back. Stop Complaining does not write it yet (wish in its memory note).
+- Signs 37 → 38 ("Stop Complaining: 7/21").
+
 ## Version 2.7 (16 Dec 2026): No complaining ticks itself
 - Source: AMS Stop Complaining writes `Documents/Glance/complaints.json` into AMS Walk Through's iCloud container `iCloud.com.schabbauer.AMSWalkThrough` (already in Tracking's entitlements and assigned to this bundle since 2.5). Fields read: `figure` ("N of 21" or "Not started") and `updated` (ISO 8601, with or without milliseconds). Other fields ignored.
 - Meaning: N = complaint-free days in a row up to the day before the `updated` day. Ticked days = the N days before the `updated` day (at most 60, also before the habit was made), only scheduled days, not a day already done or skipped, and not on or before `extra.autoUpTo`.

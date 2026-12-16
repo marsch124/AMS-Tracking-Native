@@ -19,6 +19,19 @@ enum ComplaintsLink {
     struct Glance: Decodable, Equatable {
         var figure: String
         var updated: String
+        /// 2.7.1: the local day Stop Complaining made the count ("YYYY-MM-DD"), when it writes one. Wins over `updated`.
+        var day: String? = nil
+
+        /// The day the count belongs to: `day` when valid, else the day of `updated` on this device.
+        var countDay: String? {
+            let fromMoment = ComplaintsLink.moment(updated).map(DayKey.key)
+            // Only an exact, real day within one day of `updated` is trusted; otherwise the moment decides.
+            if let day, day.count == 10, let d = DayKey.date(day), DayKey.key(d) == day {
+                guard let m = fromMoment else { return day }
+                if day == m || DayKey.add(day, days: 1) == m || DayKey.add(day, days: -1) == m { return day }
+            }
+            return fromMoment
+        }
     }
 
     /// What Settings and the habit page show.
@@ -41,6 +54,13 @@ enum ComplaintsLink {
             case .problem(let p): return p
             }
         }
+        /// "7 of 21" for the Today card; nil when not started or not read.
+        var run: String? {
+            switch self {
+            case .ok(let f, _): return f == "Not started" ? nil : f   // an old count is not shown as current
+            default: return nil
+            }
+        }
         var isProblem: Bool { switch self { case .problem, .old: return true; default: return false } }
     }
 
@@ -61,8 +81,7 @@ enum ComplaintsLink {
 
     /// The day keys to tick on `habit` for this reading. Pure — the data test checks it.
     static func daysToTick(_ glance: Glance, habit: Habit, today: String) -> [String]? {
-        guard let n = count(glance.figure), let at = moment(glance.updated) else { return nil }
-        let writtenDay = DayKey.key(at)
+        guard let n = count(glance.figure), moment(glance.updated) != nil, let writtenDay = glance.countDay else { return nil }
         guard writtenDay <= today else { return [] }   // a clock ahead of ours: wait
         // Not limited by createdAt: a habit added mid-run gets the days already counted.
         var made = "0000-00-00"
@@ -98,7 +117,7 @@ enum ComplaintsLink {
                         store.complaints = .problem("Stop Complaining's file could not be understood (count \"\(g.figure)\", date \"\(g.updated)\").")
                         return
                     }
-                    let writtenDay = DayKey.key(at), today = DayKey.today()
+                    let writtenDay = g.countDay ?? DayKey.key(at), today = DayKey.today()
                     guard writtenDay <= today else {
                         store.complaints = .problem("Stop Complaining's count is dated later than this device's clock, so nothing was ticked.")
                         return
