@@ -315,6 +315,39 @@ svg.tkg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .tk-siri p { margin: 0 0 10px; font-size: 17px }
 .tk-siri p.r { font-weight: 700 }
 
+
+/* Yesterday mode, Back to Walk Through */
+.tk-yrow { display: flex; margin-bottom: 10px }
+.tk-ypill { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; padding: 5px 11px; font: inherit; font-size: 14px; font-weight: 600; color: #7a5af8; background: rgba(122,90,248,.13); cursor: pointer }
+.tk-ypill.z { color: var(--pmuted); background: var(--pcard) }
+.tk-ypill svg { width: 13px; height: 13px }
+.tk-yband { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #7a5af8; color: #fff; border-radius: 16px; padding: 9px 14px; margin-bottom: 10px }
+.tk-yband b { display: block; font-size: 14.5px }
+.tk-yband small { display: block; font-size: 12px; opacity: .85; font-weight: 600 }
+.tk-yband button { border: 0; background: #fff; color: #7a5af8; border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer }
+.tk-card.yd { outline: 1.5px solid rgba(122,90,248,.7) }
+.tk-walk { display: flex; align-items: center; gap: 8px; margin-bottom: 10px }
+.tk-wb { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 99px; padding: 6px 12px; background: var(--ac); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer }
+.tk-wb svg { width: 14px; height: 14px }
+.tk-ws { border: 0; background: none; color: var(--ac); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer }
+
+/* The picture guide */
+.tk-gcard { background: var(--pcard); border-radius: 18px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 5px var(--tkshadow) }
+.tk-gcard h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px }
+.tk-gcard h3 i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--hc) }
+.tk-gl { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; font-size: 14.5px }
+.tk-gnum { width: 20px; height: 20px; border-radius: 50%; background: var(--hc); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex: none; margin-top: 1px }
+.tk-gpic { position: relative; height: 305px; overflow: hidden; border-radius: 12px; background: var(--pbg); border: 1px solid var(--pline); margin: 8px 0 4px; cursor: pointer; padding: 0; display: block; width: 100% }
+.tk-gin { position: absolute; left: 0; top: 0; width: 390px; height: 360px; transform-origin: 0 0; pointer-events: none; text-align: left }
+.tk-gin .tk-page { padding-top: 12px; padding-bottom: 0; overflow: hidden }
+.tk-gin .tk-float { bottom: 12px }
+.tk-gmark { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--hc); color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); z-index: 40 }
+.tk-gbig { font-size: 13px; font-weight: 600; color: var(--ac); text-align: center; margin: 0 0 8px }
+.tk-viewer { position: absolute; left: 0; right: 0; bottom: 0; top: 46px; z-index: 85; background: var(--pbg); display: flex; flex-direction: column }
+.tk-viewer .tk-vh { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 6px; font-weight: 700; font-size: 17px }
+.tk-viewer .tk-vh button { border: 0; background: none; color: var(--ac); font-weight: 600; font-size: 17px; cursor: pointer }
+.tk-viewer .tk-vb { padding: 4px 16px 16px; flex: 1; min-height: 0 }
+
 /* Highlight: no position here (it would break absolutely placed boxes) */
 .target { z-index: 2; animation: ring 1.6s ease-in-out infinite; border-radius: 9px }
 @keyframes ring { 0%,100% { box-shadow: 0 0 0 2px #E6B53F, 0 0 0 6px rgba(230,181,63,.35) } 50% { box-shadow: 0 0 0 2px #E6B53F, 0 0 0 11px rgba(230,181,63,0) } }
@@ -385,6 +418,8 @@ const ICON = {
   mountain: 'M3.5 19.5l6-11 3.5 6 2-3 5.5 8Z',
   doc: 'M7 3.5h7l4 4v13H7Z M14 3.5v4h4 M9.5 12h6 M9.5 15.5h6',
   fork: 'M8 4v6a2 2 0 0 0 2 2v8 M6 4v5 M10 4v5 M16 20V4c-2 1-3 3.5-3 6.5V13h3',
+  sunrise: 'M4 18h16 M7 18a5 5 0 0 1 10 0 M12 6v3 M5.5 10.5l1.8 1.8 M18.5 10.5l-1.8 1.8',
+  uturn: 'M9 5 4 10l5 5 M4 10h10a5 5 0 0 1 0 10h-3',
   phone: 'M8 3.5h8a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V5A1.5 1.5 0 0 1 8 3.5Z M11 17.8h2'
 };
 const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
@@ -412,7 +447,7 @@ const baseHabits = () => [
 ];
 const START = () => ({ stack: [], hid: 'med', sheet: null, spage: null, alert: null, home: false, menu: false, siri: false,
   H: baseHabits(), fast: { mode: 'eat', h: 6.3, start: '20:13' }, toast: null, noteMode: false, swipe: null, dropOn: null,
-  form: { name: '', type: 'daily', target: 3, color: 4, icon: 'meditate' }, rem: false, signs: false, topics: {}, picked: null, cp: 0 });
+  form: { name: '', type: 'daily', target: 3, color: 4, icon: 'meditate' }, rem: false, morning: false, signs: false, topics: {}, picked: null, cp: 0, yd: false, walk: null, viewer: false });
 let S = START();
 const set = (o, fn) => { S = Object.assign(START(), o || {}); if (fn) fn(S); };      // full reset, then what the step needs
 const timers = [];
@@ -426,7 +461,7 @@ const fmtDur = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + 
 const addClock = (c, h) => { const [a, b] = c.split(':').map(Number); const m = (a * 60 + b + Math.round(h * 60)) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const ringHex = p => p < 1 / 3 ? '#d9463e' : p < 2 / 3 ? '#e0a80f' : '#2fa96d';
 const timeNow = () => S.fast.mode === 'run' ? addClock(S.fast.start, S.fast.h) : S.fast.mode === 'eat' ? '18:31' : '9:41';
-const pk = () => [S.home ? 'home' : '', S.stack.join('>'), S.hid, S.sheet, S.spage, S.signs ? 's' : ''].join('|');
+const pk = () => [S.home ? 'home' : '', S.stack.join('>'), S.hid, S.sheet, S.spage, S.signs ? 's' : '', S.viewer ? 'v' : '', S.yd ? 'y' : ''].join('|');
 
 /* ---------- Today ---------- */
 function dotsHTML(h, size) {
@@ -459,25 +494,37 @@ function cardHTML(h) {
   if (t) {
     let ring = '';
     if (run && f.h < 99) { const p = Math.min(1, f.h / h.goal); ring = `<svg class="tk-ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25.5" fill="none" stroke="var(--pline)" stroke-width="5"/><circle cx="28" cy="28" r="25.5" fill="none" stroke="${ringHex(p)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(160.2 * Math.max(.01, p)).toFixed(1)} 200" transform="rotate(-90 28 28)"/></svg>`; }
-    circle = `<span class="tk-ringw">${ring}<button class="tk-circle ${run ? 'on' : ''}" data-act="fast-toggle" data-t="fast-btn" aria-label="${run ? 'Stop fast' : 'Start fast'}">${ico(run ? 'stop' : 'play', 23)}</button></span>`;
+    circle = S.yd ? `<span class="tk-ringw"><button class="tk-circle" data-act="soon" data-t="fast-btn" aria-label="Record a fast for yesterday">${ico('plus', 23)}</button></span>`
+      : `<span class="tk-ringw">${ring}<button class="tk-circle ${run ? 'on' : ''}" data-act="fast-toggle" data-t="fast-btn" aria-label="${run ? 'Stop fast' : 'Start fast'}">${ico(run ? 'stop' : 'play', 23)}</button></span>`;
   } else {
-    const d = isDone(h);
+    const d = S.yd ? h.dots[2] === 'd' : isDone(h);
     circle = `<span class="tk-ringw"><button class="tk-circle ${d ? 'on' : ''}" data-act="check" data-id="${h.id}" data-hold="${h.id}" data-t="check-${h.id}" aria-label="${d ? 'Done today' : 'Not done today'}">${d ? ico('check', 23) : ''}</button></span>`;
   }
-  const arm = S.swipe && S.swipe === h.id ? ' arm-g' : '', drop = S.dropOn === h.id ? ' drop' : '';
-  const hasEdit = t && (run || f.mode === 'eat');
-  const zones = t ? `<div class="tk-zones" data-t="zone-labels"><span>${run ? 'STOP' : 'START'}</span><span>STATS</span>${hasEdit ? '<span>EDIT</span>' : ''}</div>` : '';
+  const arm = S.swipe && S.swipe === h.id ? ' arm-g' : '', drop = (S.dropOn === h.id ? ' drop' : '') + (S.yd ? ' yd' : '');
+  const hasEdit = t && !S.yd && (run || f.mode === 'eat');
+  const zones = t ? `<div class="tk-zones" data-t="zone-labels"><span>${S.yd ? 'RECORD' : run ? 'STOP' : 'START'}</span><span>STATS</span>${hasEdit ? '<span>EDIT</span>' : ''}</div>` : '';
   return `<div class="tk-card${t ? ' zoned' : ''}${arm}${drop}" style="--hc:${h.color}" data-act="open-habit" data-id="${h.id}" data-t="card-${h.id}">
     ${circle}<div class="tk-mid">${nameHTML(h)}${dotsHTML(h, t ? 14 : 16)}</div>${statHTML(h)}${zones}</div>`;
 }
-function todayHTML() {
-  return `<div class="tk-scr tk-page" data-keep="1"><div class="tk-list" data-t="list">${S.H.map(cardHTML).join('')}</div>
-    <div class="tk-lbs"><button class="tk-lb" data-act="open-week" data-t="review-week">${ico('bulb', 18)}Last week${ico('chevR', 15)}</button>
-    <button class="tk-lb" data-act="soon">${ico('bulb', 18)}Last month${ico('chevR', 15)}</button></div></div>
-    <div class="tk-float" data-t="floatbar">
+const openY = () => S.H.filter(h => h.dots[2] === '-').length;
+function yBar() {
+  const n = openY();
+  if (S.yd) return `<div class="tk-yband" data-t="yd-band"><div><b>Filling in yesterday</b><small>Wed 25 Nov${n ? ' \u00B7 ' + n + ' still open' : ''}</small></div><button data-act="yd-off" data-t="yd-back">Back to today</button></div>`;
+  return `<div class="tk-yrow"><button class="tk-ypill ${n ? '' : 'z'}" data-act="yd-on" data-t="btn-yesterday">${ico('chevL', 13)}${n ? 'Yesterday \u00B7 ' + n + ' open' : 'Yesterday'}</button></div>`;
+}
+function walkBar() {
+  if (!S.walk) return '';
+  const cnt = S.walk === 'count';
+  return `<div class="tk-walk"><button class="tk-wb" data-act="soon" data-t="walk-back">${ico('uturn', 14)}<span>Back to Walk Through${cnt ? ' in 3' : ''}</span></button>${cnt ? '<button class="tk-ws" data-act="walk-stay" data-t="walk-stay">Stay</button>' : ''}</div>`;
+}
+const floatHTML = () => `<div class="tk-float" data-t="floatbar">
       <button class="tk-fb" data-act="open-stats" data-t="btn-stats">${ico('chart', 21)}Stats</button>
       <button class="tk-fb" data-act="add" data-t="btn-add">${ico('plus', 21)}Add</button>
       <button class="tk-fb" data-act="open-settings" data-t="btn-settings">${ico('sliders', 21)}Settings</button></div>`;
+function todayHTML() {
+  return `<div class="tk-scr tk-page" data-keep="1">${yBar()}${walkBar()}<div class="tk-list" data-t="list">${S.H.map(cardHTML).join('')}</div>
+    <div class="tk-lbs"><button class="tk-lb" data-act="open-week" data-t="review-week">${ico('bulb', 18)}Last week${ico('chevR', 15)}</button>
+    <button class="tk-lb" data-act="soon">${ico('bulb', 18)}Last month${ico('chevR', 15)}</button></div></div>${floatHTML()}`;
 }
 
 /* ---------- A habit's page ---------- */
@@ -631,40 +678,124 @@ function noteSheet() {
 function settingsRow(ic, title, o) { o = o || {}; return `<button class="tk-srow" ${o.act ? `data-act="${o.act}"` : 'data-act="soon"'} ${o.t ? `data-t="${o.t}"` : ''}>${ic ? ico(ic, 18) : ''}<span>${title}</span>${o.d ? `<span class="d" ${o.dc ? `style="color:${o.dc}"` : ''}>${o.d}</span>` : ''}${o.ch ? ico('chevR', 15).replace('class="tkg"', 'class="tkg ch"') : ''}</button>`; }
 function settingsHTML() {
   const g = (t, body, foot) => `<div class="tk-gh">${t}</div><div class="tk-grp">${body}</div>${foot ? `<div class="tk-gfoot">${foot}</div>` : ''}`;
-  const remNote = S.rem ? 'Every day at 20:00 \u2014 also when the app is closed.' : 'Pick the time, then switch it on.';
+  const remNote = S.rem ? 'Every day at 20:00 when something is still open \u2014 also when the app is closed.' : 'Pick the time, then switch it on.';
+  const morNote = S.morning ? 'Every day at 08:00 when yesterday has something open \u2014 a tap opens yesterday.' : 'A nudge in the morning when you forgot to tick something off yesterday.';
   return `${g('iCloud', settingsRow('case', 'Stored in', { d: 'iCloud Drive' }) + settingsRow('', 'State', { d: 'Up to date', dc: 'var(--chart)' }) + settingsRow('', 'Last synced', { d: '2 minutes ago' }) + settingsRow('export', 'Sync now') + settingsRow('scroll', 'Safety copies', { d: '30', ch: true, act: 'open-copies', t: 'row-copies' }), 'A copy is made by itself every day, 30 kept.').replace('<div class="tk-gh">', '<div class="tk-gh" data-t="grp-icloud">')}
     ${g('Your data', settingsRow('export', 'Export backup (JSON)') + settingsRow('import', 'Import backup', { act: 'import', t: 'row-import' }) + settingsRow('chart', 'Export CSV for Excel') + settingsRow('timer', 'Import fasting history', { ch: true }))}
-    ${g('On this device', `<div class="tk-rem"><div class="l">${ico('bell', 18)}<span>Daily reminder</span><span class="tk-dim" style="font-weight:500;font-size:14px;margin-left:8px">20:00</span><button class="tk-sw2 ${S.rem ? '' : 'off'}" style="border:0;cursor:pointer;padding:0" data-act="reminder" data-t="reminder-toggle" aria-label="Daily reminder"></button></div><small data-t="reminder-note">${remNote}</small></div>` + settingsRow('sliders', 'Show the count on the app icon', { t: 'row-badge' }))}
+    ${g('On this device', `<div class="tk-rem"><div class="l">${ico('bell', 18)}<span>Daily reminder</span><span class="tk-dim" style="font-weight:500;font-size:14px;margin-left:8px">20:00</span><button class="tk-sw2 ${S.rem ? '' : 'off'}" style="border:0;cursor:pointer;padding:0" data-act="reminder" data-t="reminder-toggle" aria-label="Daily reminder"></button></div><small data-t="reminder-note">${remNote}</small></div><div class="tk-rem" data-t="row-morning"><div class="l">${ico('sunrise', 18).replace('<svg', '<svg style="color:#7a5af8"')}<span>Morning check</span><span class="tk-dim" style="font-weight:500;font-size:14px;margin-left:8px">08:00</span><button class="tk-sw2 ${S.morning ? '' : 'off'}" style="border:0;cursor:pointer;padding:0" data-act="morning" data-t="morning-toggle" aria-label="Morning check"></button></div><small data-t="morning-note">${morNote}</small></div>` + settingsRow('sliders', 'Show the count on the app icon', { t: 'row-badge' }))}
     ${g('Habits and look', settingsRow('reorder', 'Reorder habits', { ch: true }) + `<div class="tk-srow" style="cursor:default">${ico('grid', 18)}<span>Layout</span><span class="tk-seg"><span class="s">List</span><span>Grid</span></span></div><div class="tk-srow" style="cursor:default">${ico('moon', 18)}<span>Theme</span><span class="tk-seg"><span class="s">Auto</span><span>Light</span><span>Dark</span></span></div>` + settingsRow('case', 'Archived habits', { d: '(0)', ch: true }) + settingsRow('export', 'Send last week\u2019s report', { ch: true }))}
     <div class="tk-gh"></div><div class="tk-grp">${settingsRow('help', 'How it works', { ch: true, act: 'open-guide', t: 'row-guide' })}${settingsRow('scroll', 'What\u2019s new', { ch: true })}</div>
-    <p class="tk-small" style="text-align:center;margin-top:10px">Version 2.0 (24)</p>`;
+    <p class="tk-small" style="text-align:center;margin-top:10px">Version 2.6 (31)</p>`;
 }
+const ci_ = (n, col) => ico(n, 22).replace('<svg', `<svg style="color:${col || 'var(--pink)'}"`);
+const sdot = (w, o) => `<i class="tk-sp1" style="width:${w}px;height:${w}px;${o || 'background:var(--ac)'}"></i>`;
+const sring = c => `<i class="tk-ro" style="color:${c}"></i>`;
+const sword = (t, c) => `<b style="color:${c};font-size:12px">${t}</b>`;
 const SIGNS = [
   ['Today', [
     ['<i class="tk-sp1" style="background:var(--ac);width:22px;height:22px;display:grid;place-items:center;color:#fff">' + ico('check', 14) + '</i>', 'Big circle with a tick', 'the habit is done today. Tap again to undo.'],
-    [ico('plus', 22).replace('<svg', '<svg style="color:var(--ac)"'), 'Plus (\uFF0B)', 'add a new habit.'],
-    [ico('flame', 22).replace('<svg', '<svg style="color:var(--ac)"'), 'Flame and a number', 'your streak: days (or weeks) in a row.'],
+    [ci_('plus', 'var(--ac)'), 'Plus (\uFF0B)', 'add a new habit.'],
+    [ci_('flame', 'var(--ac)'), 'Flame and a number', 'your streak: days (or weeks) in a row.'],
     ['<i class="tk-dot on" style="--hc:var(--ac);width:16px;height:16px;font-size:9px">M</i>', 'Week dots, M to S', 'this week, Monday first. Filled = done, dimmed = not scheduled that day, dashed outline = skip day. Tap a dot to open that day in the calendar.'],
-    ['<i class="tk-sp1" style="border:2px dashed var(--ac)"></i>', 'Skip day (hollow, dashed outline)', 'an excused day. It neither breaks nor extends a streak.'],
-    ['<i class="tk-sp1" style="width:8px;height:8px;background:var(--ac)"></i>', 'Small dot next to a name', 'today has a note. Tap it to read it.']]],
+    ['<i class="tk-sp1" style="border:2px dashed var(--ac)"></i>', 'Skip day (hollow, dashed outline)', 'an excused day. It neither breaks nor extends a streak. In the fasting calendar it is a dashed circle with a dash (\u2013).'],
+    [sdot(8), 'Small dot next to a name', 'today has a note. Tap it to read it. In the calendar, a small dot under a day also means a note.'],
+    [ci_('pen'), 'Pencil', 'edit a habit, or turn on note mode in the calendar.'],
+    ['<i style="display:block;width:34px;height:14px;border-radius:6px;background:#7a5af8"></i>', 'Purple band and outline', 'Yesterday mode: you are filling in yesterday, not today. The purple band, outline and button always mean yesterday. \u201CYesterday \u00B7 2 open\u201D in purple at the top of Today says how many habits of yesterday are still open.'],
+    ['<span style="display:grid;place-items:center;width:34px;height:22px;border-radius:99px;background:var(--ac);color:#fff">' + ico('uturn', 15) + '</span>', 'Arrow turning back, \u201CBack to Walk Through\u201D', 'a small full-colour button at the top of Today (iPhone and iPad). It shows for 10 minutes after Walk Through opened Tracking. A tap goes back to Walk Through, which ticks the step it was waiting for. With a number (\u201Cin 3\u201D) it is counting down and goes back by itself; Stay stops it.'],
+    [sword('Stats', 'var(--pink)'), 'Words under the floating bar (iPhone)', 'the three buttons at the bottom of Today carry their words: Stats, Add, Settings \u2014 so no mark is left to guess.']]],
+  ['Moving things', [
+    ['<i style="display:block;width:34px;height:20px;border-radius:6px;border:2.5px solid var(--ac)"></i>', 'Blue outline around a card', 'while you drag a card, the blue outline shows the card it will land on. Let go and it takes that place.'],
+    [sring('var(--gr)'), 'Ring while swiping a card', 'grey: not far enough yet, let go and nothing happens. Green: far enough, let go and it fires. Right = done today, left = skip today.'],
+    [ci_('reorder'), 'Drag handle (Settings, Reorder habits)', 'hold and drag a row up or down to put it in order.']]],
+  ['Calendar and pixels', [
+    ['<span style="display:flex;gap:2px"><i style="width:7px;height:7px;border-radius:2px;background:var(--ac)"></i><i style="width:7px;height:7px;border-radius:2px;background:var(--ac);opacity:.25"></i><i style="width:7px;height:7px;border-radius:2px;border:1px dashed var(--ac)"></i><i style="width:7px;height:7px;border-radius:2px;background:var(--pmuted);opacity:.15"></i></span>', 'Pixel grid', 'solid is a day done, pale is a day not done, dashed is a skip day, very faint is a day still to come. Tap one to see its date and note.']]],
   ['Fasting', [
-    ['<i class="tk-ro" style="color:var(--rd)"></i>', 'Fasting ring, red', 'a fast is running and is still in the first third of its goal.'],
-    ['<i class="tk-ro" style="color:var(--am)"></i>', 'Fasting ring, yellow', 'the middle third of the goal.'],
-    ['<i class="tk-ro" style="color:var(--gr)"></i>', 'Fasting ring, green', 'nearing or past the goal.'],
-    [ico('moon', 22).replace('<svg', '<svg style="color:var(--ac)"'), 'Moon (icon menu)', '\u201CStart Fasting\u201D: no fast is running.'],
-    [ico('fork', 22), 'Fork and knife (icon menu)', '\u201CStop Fasting\u201D: a fast is running; the line under it says since when.']]],
+    [sring('var(--rd)'), 'Fasting ring, red', 'a fast is running and is still in the first third of its goal.'],
+    [sring('var(--am)'), 'Fasting ring, yellow', 'the middle third of the goal.'],
+    [sring('var(--gr)'), 'Fasting ring, green', 'nearing or past the goal.'],
+    [sdot(16, 'background:var(--gr)'), 'Fasting calendar circles', 'green: the day\u2019s goal was met. Grey: the fast fell short. Red with a live count: today\u2019s fast is still running. Dashed with a dash: skip day.'],
+    [sdot(16, 'background:var(--chart)'), 'Fasting stage colours', 'red: Digestion, yellow: Settling in, light green: Fat burning, deep green: Deep fast.'],
+    [sword('EDIT', 'var(--pmuted)'), 'Small capital words under the fasting card', 'they name what a spot does: the one under the button starts or stops, the middle one opens the stats, \u201Cedit\u201D under the running timer fixes the start.'],
+    [ci_('moon', 'var(--ac)'), 'Moon (icon menu)', '\u201CStart Fasting\u201D: no fast is running.'],
+    [ci_('fork'), 'Fork and knife (icon menu)', '\u201CStop Fasting\u201D: a fast is running; the line under it says since when.']]],
+  ['Home Screen icon menu', [
+    [ci_('check', 'var(--ac)'), 'Check mark (icon menu)', '\u201CNext: \u2026\u201D \u2014 the next habit still open today. It opens that habit\u2019s page.'],
+    [ci_('uturn'), 'Back-turn arrow (icon menu)', '\u201CFill in Yesterday\u201D \u2014 opens Today in Yesterday mode, with the purple band. The same arrow turns back to yesterday only here.'],
+    [ci_('plus', 'var(--ac)'), 'Plus (icon menu)', '\u201CAdd Habit\u201D \u2014 add a new habit. Same plus as on Today.'],
+    [ci_('bulb', 'var(--ac)'), 'Light bulb (icon menu)', '\u201CLast Week\u201D \u2014 the written look back. Same bulb as Last week and Last month.']]],
+  ['iPad and Mac sidebar', [
+    [ci_('grid', 'var(--ac)'), 'Grid', 'Today \u2014 your habit cards.'],
+    [ci_('chart', 'var(--ac)'), 'Chart', 'Stats \u2014 streaks, months and achievements.'],
+    [ci_('bulb', 'var(--ac)'), 'Light bulb', 'Last week and Last month \u2014 the written look back.'],
+    [ci_('target', 'var(--ac)'), 'Target', 'Aspirations \u2014 who you are becoming.'],
+    [ci_('sliders', 'var(--ac)'), 'Sliders', 'Settings.']]],
   ['Colours and warnings', [
-    ['<b style="color:var(--stale);font-size:12px">Amber</b>', 'Amber text', 'something is out of date or needs a look: iCloud is not in step, a fast running past 24 hours (\u201Cstill fasting? tap timer to fix\u201D), or an aspiration with nothing running under it.'],
-    ['<b style="color:var(--dg);font-size:12px">Delete</b>', 'Red button text or red Delete', 'it removes something for good. Undo bars and the blue word \u201CUndo\u201D take back the last step for a few seconds.'],
-    ['<i class="tk-sp1" style="background:var(--ac);width:16px;height:16px"></i>', 'Blue', 'the colour of buttons and links. A habit\u2019s own colour always means that habit.']]]
+    [sword('Amber', 'var(--stale)'), 'Amber text', 'something is out of date or needs a look: iCloud is not in step, a fast running past 24 hours (\u201Cstill fasting? tap timer to fix\u201D), or an aspiration with nothing running under it.'],
+    ['<span style="display:grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--dg);color:#fff;font-size:11px;font-weight:800">3</span>', 'Number on the app icon', 'scheduled habits still open today, if you switched it on in Settings. On this device only; on the Mac it is on the Dock icon.'],
+    [sword('Delete', 'var(--dg)'), 'Red button text or red Delete', 'it removes something for good. Undo bars and the blue word \u201CUndo\u201D take back the last step for a few seconds.'],
+    [sdot(16), 'Blue', 'the colour of buttons and links. A habit\u2019s own colour always means that habit.']]],
+  ['This guide', [
+    ['<i style="display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e0447c;color:#fff;font-size:12px;font-weight:800;font-style:normal">1</i>', 'Numbered circle on a picture', 'the line with the same number explains that spot. Tap a picture to see it bigger; Done (or Escape on the Mac) closes it.']]]
 ];
-const TOPICS = ['Your devices and the screens', 'Daily and weekly habits', 'Habits with several parts', 'Fasting (start and stop habits)', 'Siri, Shortcuts and the icon menu', 'Calendar, notes and the past', 'Last week and Last month', 'Stats, milestones and aspirations', 'Adding, editing, reordering', 'iCloud, safety copies and backups', 'Reminder and icon number'];
-const TICONS = ['grid', 'check', 'sliders', 'moon', 'play', 'pen', 'bulb', 'chart', 'plus', 'export', 'bell'];
+/* How it works, 2.6: one card per part. Only Today is drawn in full; the others show their title and first line. */
+const GHUE = { today: '#3b70f0', habits: '#2fa96d', fasting: '#ee8b2c', yest: '#7a5af8', page: '#3b70f0', look: '#e0447c', review: '#c9a227', set: '#56627a' };
+const GPARTS = [
+  ['iPhone, iPad and Mac', 'today', 'Tracking runs on iPhone, iPad and Mac, and iCloud Drive keeps them in step.'],
+  ['Today', 'today', null],
+  ['Weekly targets, notes, swipes', 'habits', 'A weekly habit counts ticks against its target, like 1/3 this week, and turns green when it is reached.'],
+  ['Habits with several parts', 'habits', 'Name a habit with bars, like Medit | Brea | Cold, and each part is tracked on its own.'],
+  ['Fasting', 'fasting', 'The round button starts a fast and stops it; its ring goes red, yellow, then green towards the goal.'],
+  ['A fasting habit\u2019s page', 'fasting', 'Green: that day\u2019s goal was met; the number is the hours fasted.'],
+  ['Filling in yesterday', 'yest', 'The purple band says you are filling in yesterday, and how much is still open.'],
+  ['A habit\u2019s page', 'page', 'Edit changes the name, icon, colour, type and days.'],
+  ['The year in squares', 'page', 'Poster turns the year into a picture to share.'],
+  ['Adding a habit', 'look', 'The preview shows the card exactly as it will look on Today.'],
+  ['Stats', 'review', 'Last week, Last month and Aspirations open from the top.'],
+  ['Last week and Last month', 'review', 'How many habits you ticked each day, Monday first.'],
+  ['Aspirations', 'look', 'One sentence about who you are becoming, and how many of its habits ran last week.'],
+  ['Settings: your data and this device', 'set', 'Your habits live in one file in iCloud Drive; every device reads and writes it.'],
+  ['Settings: habits and look', 'set', 'Reorder habits has drag handles; on Today you can also hold a card and drag it.'],
+  ['Moving in and spreadsheets', 'set', 'A backup from the Safari web app imports here with Import backup, and the other way round.'],
+  ['Siri, Shortcuts and the icon menu', 'fasting', 'Say \u201CHey Siri, start fasting in Tracking\u201D or \u201Cstop fasting in Tracking\u201D; nothing to set up.'],
+  ['With AMS Walk Through', 'today', 'Walk Through can open Tracking on Today or on yesterday.']
+];
+const GLINES = [
+  [1, '\u201CYesterday \u00B7 1 open\u201D says how much of yesterday is still open; tap it to fill in yesterday.'],
+  [2, 'Tap the big circle to tick a habit for today; tap again to undo.'],
+  [3, 'The flame and number are your streak: days (or weeks) in a row.'],
+  [4, 'The dots are this week, Monday first; tap one to open that day in the calendar.'],
+  [5, 'Last week and Last month look back; they are always there.'],
+  [6, 'Stats, Add and Settings float at the bottom, each with its word.'],
+  [null, 'Tap anywhere else on a card to open the habit\u2019s page.']
+];
+const GMARKS = [[1, 150, 4], [2, 14, 46], [3, 330, 50], [4, 282, 100], [5, 330, 236], [6, 340, 290]];
+const strip = h => h.replace(/ data-(t|act|id|hold|keep)="[^"]*"/g, '');
+function picToday(w) {
+  const k = w / 390;
+  const inner = `<div class="tk-scr tk-page">${yBar()}<div class="tk-list">${[hab('med'), hab('work')].map(cardHTML).join('')}</div>
+    <div class="tk-lbs"><button class="tk-lb">${ico('bulb', 18)}Last week${ico('chevR', 15)}</button></div></div>${floatHTML()}`;
+  return `<div class="tk-gin" style="transform:scale(${k});--hc:#e0447c">${strip(inner)}${GMARKS.map(m => `<span class="tk-gmark" style="left:${m[1]}px;top:${m[2]}px">${m[0]}</span>`).join('')}</div>`;
+}
+const gLines = () => GLINES.map(l => `<div class="tk-gl">${l[0] ? `<span class="tk-gnum">${l[0]}</span>` : '<span class="tk-gnum" style="background:none"></span>'}<span>${l[1]}</span></div>`).join('');
 function guideHTML() {
-  return `<h2 class="tk-h2" style="font-size:30px;margin-top:6px">How it works</h2><p class="tk-psub" style="margin-bottom:10px">Tap a topic to open it</p>
-    ${TOPICS.map((t, i) => `<div class="tk-topic"><button data-act="topic" data-id="${i}">${ico(TICONS[i], 22)}<b>${t}</b><em>${S.topics[i] ? 'Hide' : 'Show'}</em></button>${S.topics[i] ? '<p class="tk-small" style="margin-top:8px">(Practice copy: only Signs in this app is drawn in full.)</p>' : ''}</div>`).join('')}
+  const cards = GPARTS.map(([t, hue, first]) => {
+    const hc = GHUE[hue];
+    if (first) return `<div class="tk-gcard" style="--hc:${hc}"><h3><i></i>${esc(t)}</h3><div class="tk-gl"><span>${esc(first)}</span></div></div>`;
+    return `<div class="tk-gcard" style="--hc:${hc}" data-t="guide-today"><h3><i></i>${esc(t)}</h3>
+      <div class="tk-gpic" role="button" tabindex="0" data-act="pic-open" data-t="guide-pic" aria-label="Today: tap to see it bigger" style="height:305px">${picToday(330)}</div>
+      <p class="tk-gbig">Tap to see it bigger</p>${gLines()}</div>`;
+  }).join('');
+  return `<h2 class="tk-h2" style="font-size:30px;margin-top:6px">How it works</h2><p class="tk-psub" style="margin-bottom:10px">One picture per part; tap a picture to see it bigger</p>
+    <div class="tk-gcard" style="--hc:var(--ac)" data-t="guide-course"><b style="color:var(--ac);font-size:16px">Course: learn it with a practice screen</b></div>
+    ${cards}
+    <p class="tk-small" style="text-align:center">(Practice copy: only Today is drawn in full here.)</p>
     <div class="tk-topic" data-t="signs-card"><button data-act="signs" data-t="signs">${ico('help', 22)}<b>Signs in this app</b><em>${S.signs ? 'Hide' : 'Show'}</em></button>
-    ${S.signs ? `<p class="tk-small" style="margin:8px 0 0">Every mark and colour that means something, and what it means. A mark or colour keeps the same meaning everywhere.</p><div data-t="sign-rows">${SIGNS.map(([g, rows]) => `<div class="tk-sg">${g}</div>${rows.map(r => `<div class="tk-sign"><span class="tk-mk">${r[0]}</span><span><b>${r[1]}</b> \u2014 ${r[2]}</span></div>`).join('')}`).join('')}</div>` : ''}</div>`;
+    ${S.signs ? `<p class="tk-small" style="margin:8px 0 0">Every mark and colour that means something. A mark or colour keeps the same meaning everywhere.</p><div data-t="sign-rows">${SIGNS.map(([g, rows]) => `<div class="tk-sg">${g}</div>${rows.map(r => `<div class="tk-sign"><span class="tk-mk">${r[0]}</span><span><b>${r[1]}</b> \u2014 ${r[2]}</span></div>`).join('')}`).join('')}</div>` : ''}</div>`;
+}
+function viewerHTML() {
+  if (!S.viewer) return '';
+  return `<div class="tk-viewer" data-t="viewer"><div class="tk-vh"><span></span><b>Today</b><button data-act="viewer-close" data-t="viewer-done">Done</button></div>
+    <div class="tk-vb tk-scr" data-keep="1" style="--hc:#e0447c"><div class="tk-gpic" style="height:330px;cursor:default;margin-top:0">${picToday(358)}</div>${gLines()}</div></div>`;
 }
 function copiesHTML() {
   const rows = ['Daily 2026-11-26', 'Daily 2026-11-25', 'Daily 2026-11-24', 'Before import 2026-11-20 18.04.12'];
@@ -690,9 +821,10 @@ function alertHTML() {
 }
 function homeHTML() {
   const fastOn = S.fast.mode === 'run';
+  const item = (act, t, sub, ic, tt) => `<button data-act="${act}" ${tt ? `data-t="${tt}"` : ''}><span>${t}${sub ? `<small>${sub}</small>` : ''}</span>${ic}</button>`;
   const menu = S.menu ? `<div class="tk-hdim" data-act="menu-close"></div><div class="tk-hmenu" data-t="icon-menu">${fastOn
-    ? `<button data-act="quick-stop" data-t="quick-stop"><span>Stop Fasting<small>Since ${S.fast.start}</small></span>${ico('fork', 22)}</button>`
-    : `<button data-act="quick-start" data-t="quick-start"><span>Start Fasting</span>${ico('moon', 22)}</button>`}</div>` : '';
+    ? item('quick-stop', 'Stop Fasting', 'Since ' + S.fast.start, ico('fork', 22), 'quick-stop')
+    : item('quick-start', 'Start Fasting', '', ico('moon', 22), 'quick-start')}${item('soon', 'Next: Meditate', '3 still open today', ico('check', 22))}${item('quick-yest', 'Fill in Yesterday', 'Tick off what you missed', ico('uturn', 22), 'quick-yest')}${item('soon', 'Last Week', '', ico('bulb', 22))}</div>` : '';
   const siri = S.siri ? `<div class="tk-siri" data-t="siri"><small>You</small><p>\u201CHey Siri, start fasting in Tracking.\u201D</p><small>Siri</small><p class="r">Fast started at 20:13. Goal 16 h, until 12:13.</p></div>` : '';
   return `<div class="tk-home">${menu}<div class="tk-hico" style="${S.menu ? 'z-index:3' : ''}"><button data-hold="icon" data-act="icon-tap" data-t="app-icon" aria-label="Tracking">${ico('check', 40)}</button>Tracking</div>${siri}</div>`;
 }
@@ -710,7 +842,7 @@ function renderStage() {
   let body = page === 'detail' ? detailHTML() : page === 'stats' ? statsHTML() : page === 'lastweek' ? lastWeekHTML() : todayHTML();
   if (S.home) body = homeHTML();
   const sheets = { add: addSheet, fastedit: fastSheet, range: rangeSheet, note: noteSheet, settings: settingsSheet, picker: pickerSheet };
-  const over = (S.sheet && sheets[S.sheet] ? sheets[S.sheet]() : '') + alertHTML();
+  const over = (S.sheet && sheets[S.sheet] ? sheets[S.sheet]() : '') + viewerHTML() + alertHTML();
   st.innerHTML = `<div class="tk-sbar"><span>${timeNow()}</span><span class="tk-bat"></span></div>${body}${S.home ? '' : toastHTML()}${over}`;
   const prev = renderStage.key; renderStage.key = key;
   st.querySelectorAll('[data-keep]').forEach(e => { const k = key + '|' + (e.closest('.tk-sheet') ? 'sh' : 'pg'); e.dataset.k = k; e.scrollTop = prev === key ? (scrolls[k] || 0) : 0; });
@@ -761,6 +893,9 @@ function act(a, id) {
     case 'soon': soon(); break;
     case 'none': break;
     case 'check': { const h = hab(id);
+      if (S.yd) { const on = h.dots[2] !== 'd'; h.dots[2] = on ? 'd' : '-';
+        if (on && !openY()) { S.yd = false; toast('Yesterday is complete', false); emit('yd-done'); break; }
+        if (on) toast('Yesterday marked done'); else renderStage(); break; }
       if (h.parts) { const had = h.partsDone.includes(0); h.partsDone = had ? [] : [0]; h.dots[3] = h.partsDone.length ? 'd' : '-'; renderStage(); emit('tick', id); break; }
       const on = h.dots[3] !== 'd'; h.dots[3] = on ? 'd' : '-'; renderStage(); emit('tick', id === 'med' && on); break; }
     case 'part': { const h = hab('read'), i = +id, had = h.partsDone.includes(i);
@@ -806,6 +941,13 @@ function act(a, id) {
     case 'import-cancel': S.alert = null; renderStage(); emit('import-answer', 'cancel'); break;
     case 'import-go': S.alert = null; S.toast = { text: 'Backup imported \u2014 4 habits', undo: null }; renderStage(); emit('import-answer', 'replace'); break;
     case 'alert-ok': S.alert = null; renderStage(); break;
+    case 'yd-on': S.yd = true; renderStage(); emit('yd-on'); break;
+    case 'yd-off': S.yd = false; renderStage(); break;
+    case 'walk-stay': S.walk = 'back'; renderStage(); emit('walk-stay'); break;
+    case 'morning': S.morning = !S.morning; if (S.morning) toast('Morning check on \u2014 every day at 08:00', false); else renderStage(); emit('morning-on', S.morning); break;
+    case 'pic-open': S.viewer = true; renderStage(); emit('pic-open'); break;
+    case 'viewer-close': S.viewer = false; renderStage(); break;
+    case 'quick-yest': S.menu = false; S.home = false; S.yd = true; renderStage(); emit('quick-yest'); break;
     case 'icon-tap': break;
     case 'menu-close': S.menu = false; renderStage(); break;
     case 'quick-start': S.fast = { mode: 'run', h: 0, start: '20:13' }; S.menu = false; renderStage(); emit('quick-start'); break;
@@ -822,64 +964,64 @@ const runMode = (h, start) => set({}, s => { s.fast = { mode: 'run', h, start: s
 const detailOf = (id, o, fn) => set(Object.assign({ stack: ['detail'], hid: id }, o || {}), fn);
 const LESSONS = [
   { title: 'Today and checking off', icon: 'grid', steps: [
-    { kind: 'look', head: 'One screen, no header', text: 'Tracking opens on Today. There is no header: the first habit card is right at the top, and every card is one habit in its own colour. At the bottom a floating bar carries three buttons with their words: Stats, Add and Settings. Under the cards two permanent buttons lead to Last week and Last month.', target: 'floatbar', setup: () => plain() },
+    { kind: 'look', head: 'One screen, no header', text: 'Tracking opens on Today. There is no header: at the top a small "Yesterday" button, then the habit cards, and every card is one habit in its own colour. At the bottom a floating bar carries three buttons with their words: Stats, Add and Settings. Under the cards two permanent buttons lead to Last week and Last month.', target: 'floatbar', setup: () => plain() },
     { kind: 'look', head: 'Reading a card', text: 'The big round button on the left checks the habit off. Beside it are the hand-drawn icon, the name and seven week dots, M to S, Monday first (filled = done). On the right is the number: for Meditate the flame and 3 mean three days in a row. Tap a dot and the habit\u2019s calendar opens on that day.', target: 'card-med', setup: () => plain() },
     { kind: 'try', head: 'Tick it off', text: 'Tap the big circle on Meditate.', target: 'check-med', setup: () => plain(), wait: 'tick', when: d => d === true, ok: 'The circle fills, today\u2019s dot fills and the streak goes from 3 to 4. Nothing asks you to confirm. Tap the circle again and the tick goes away, and the streak goes back to 3.' },
     { kind: 'try', head: 'A habit in parts', text: 'The third card is one habit with three parts: Walk | Read | Write. Tap the word "Read".', target: 'part-1', setup: () => plain(), wait: 'part', when: d => d === 1, ok: 'Read is now written in the habit\u2019s colour and bold, the others stay grey, and the circle is checked: as soon as any part is done, the day counts as complete. A bar says "Read done" with Undo. On the circle itself, one tap picks the first part, two quick taps the second, and so on.' },
-    { kind: 'try', head: 'Forgot yesterday?', text: 'Workout is at 2/3 this week and you did it yesterday too. Press and hold the Workout circle. (On a Mac, right-click it.)', target: 'check-work', setup: () => plain(), wait: 'yesterday', robot: { type: 'rclick' }, ok: 'Yesterday is marked done, a bar says "Yesterday marked done" with Undo, and the card reads 3/3 in green: the weekly target is met. A normal tap still checks today.' },
+    { kind: 'try', head: 'Forgot yesterday?', text: 'Workout is at 2/3 this week and you did it yesterday too. Press and hold the Workout circle. (On a Mac, right-click it.)', target: 'check-work', setup: () => plain(), wait: 'yesterday', robot: { type: 'rclick' }, ok: 'Yesterday is marked done, a bar says "Yesterday marked done" with Undo, and the card reads 3/3 in green: the weekly target is met. A normal tap still checks today. Chapter 3 shows a bigger way to fill in yesterday.' },
     { kind: 'look', head: 'Swipe a card', text: 'On iPhone and iPad you can also swipe a card. Swipe right and the outline turns green when you have gone far enough: let go and the habit is done today (on the fasting card a swipe right stops a running fast, or opens a sheet to record hours). Swipe left, and the outline turns grey: today becomes a skip day. A short swipe does nothing.', target: 'card-med', setup: () => set({ swipe: 'med' }) },
-    { kind: 'check', head: 'Quick check', text: 'You swipe the Meditate card to the left, far enough, and let go. What happens?', answers: ['Today becomes a skip day: it neither breaks nor extends the streak', 'Meditate is deleted', 'Today is marked done'], right: 0, ok: 'Right. A bar says "Today marked as skip day" and offers Undo.' }
+    { kind: 'check', head: 'Quick check', text: 'You swipe the Meditate card to the left, far enough, and let go. What happens?', answers: ['Today becomes a skip day: it neither breaks nor extends the streak', 'Meditate is deleted', 'Today is marked done'], right: 0, ok: 'Right. A bar says "Today marked as skip day" and offers Undo.' },
   ] },
   { title: 'Fasting', icon: 'moon', steps: [
     { kind: 'look', head: 'The fasting card', text: 'Intermittent Fasting is a Start / Stop habit: its round button shows a play mark. Right now it is the eating window: "6:18 eating, until 20:13". Under the card three tiny words name the touch areas: START under the round button, STATS in the middle (it opens the habit\u2019s page) and EDIT under the number.', target: 'zone-labels', setup: () => plain() },
-    { kind: 'try', head: 'Start the fast', text: 'Tap the round button.', target: 'fast-btn', setup: () => plain(), wait: 'fast-started', ok: 'A bar says "Fast started" with Undo. The button turns solid with a stop mark, a ring appears around it, and the card shows the live time, the time left and "goal 12:13": the goal is 16 hours.' },
-    { kind: 'look', head: 'Reading the ring', text: 'Five hours in. The ring is red in the first third of the goal, yellow in the middle third and green after that. Once the goal is reached the card says "goal reached" in green. A fast that runs past 24 hours turns amber and asks "still fasting? tap timer to fix".', target: 'fast-btn', setup: () => runMode(5.3, '20:13') },
+    { kind: 'try', head: 'Start the fast', text: 'Tap the round button.', target: 'fast-btn', setup: () => plain(), wait: 'fast-started', ok: 'A bar says "Fast started" with Undo. The button turns solid with a stop mark, a ring appears around it, and the card shows the live time, the time left and "goal 12:13": the goal is 16 hours. The ring is red in the first third of the goal, yellow in the middle third and green after that.' },
     { kind: 'try', head: 'Fix a forgotten start', text: 'You actually started at 19:45. Tap the running time on the right, then press "Save".', target: 'fast-num', setup: () => runMode(5.3), wait: 'fast-saved', on: { 'fast-open': 'sheet-save' }, ok: 'The "Fast in progress" sheet shows when it started and the duration. After Save the card follows the new start. A finished fast opens as "Edit fast", with an Ended time and "Delete this fast".' },
-    { kind: 'try', head: 'Open the habit\u2019s page', text: 'Tap the middle of the card, on the name.', target: 'fast-name', setup: () => runMode(5.3), wait: 'open-detail', when: d => d === 'fast', ok: 'The habit\u2019s page opens: the month calendar, Fasting stages, Fasts and the year.' },
-    { kind: 'look', head: 'Fasting stages', text: 'The page shows the commonly cited stages on a coloured track: Digestion (0\u20134 h), Settling in (4\u201312 h), Fat burning (12\u201316 h) and Deep fast (16 h and more). A marker sits at your hour and the card says "Now: Settling in". The calendar above shows each day\u2019s fasted hours in a circle. It is a popular approximation, not medical advice.', target: 'stages', setup: () => detailOf('fast', {}, s => { s.fast = { mode: 'run', h: 5.3, start: '20:13' }; }) },
+    { kind: 'look', head: 'Fasting stages', text: 'Tap the middle of the card, on the name, and the habit\u2019s page opens. It shows the commonly cited stages on a coloured track: Digestion (0\u20134 h), Settling in (4\u201312 h), Fat burning (12\u201316 h) and Deep fast (16 h and more). A marker sits at your hour and the card says "Now: Settling in". The calendar above shows each day\u2019s fasted hours in a circle. It is a popular approximation, not medical advice.', target: 'stages', setup: () => detailOf('fast', {}, s => { s.fast = { mode: 'run', h: 5.3, start: '20:13' }; }) },
     { kind: 'try', head: 'Stop the fast', text: 'Sixteen hours have passed. Tap the round button to end the fast.', target: 'fast-btn', setup: () => runMode(16.083), wait: 'fast-stopped', ok: 'A bar says "Fast ended \u2014 16:05 h" with Undo. The card now counts the eating window, and the day shows in the calendar as a green circle: the goal was met.' },
-    { kind: 'check', head: 'Quick check', text: 'A forgotten fast has run for 26 hours. What does the card say?', answers: ['"still fasting? tap timer to fix", in amber', '"goal reached", in green', 'Nothing, it just keeps counting'], right: 0, ok: 'Right. Tap the timer number and correct the start or end.' }
+    { kind: 'check', head: 'Quick check', text: 'A forgotten fast has run for 26 hours. What does the card say?', answers: ['"still fasting? tap timer to fix", in amber', '"goal reached", in green', 'Nothing, it just keeps counting'], right: 0, ok: 'Right. Tap the timer number and correct the start or end.' },
   ] },
-  { title: 'A habit\u2019s page and the past', icon: 'calendar', steps: [
-    { kind: 'try', head: 'Open a habit', text: 'Tap the name "Meditate" (not the circle).', target: 'med-name', setup: () => plain(), wait: 'open-detail', when: d => d === 'med', ok: 'The habit\u2019s page opens on top of Today. "Back" at the top left goes back.' },
-    { kind: 'look', head: 'The page', text: 'At the top: the icon, the name and "Daily habit", and a pencil "Edit" on the right. Then the month calendar: filled = done, dashed outline = skip day, pale = not done, faint = still to come. Below it a pixel grid for the year with a Poster button that makes a picture to share. At the bottom: "Archive habit" and, in red, "Delete habit".', target: 'cal', setup: () => detailOf('med') },
+  { title: 'Yesterday and a habit\u2019s page', icon: 'calendar', steps: [
+    { kind: 'try', head: 'The Yesterday button', text: 'Forgot to tick yesterday? At the top of Today tap the purple "Yesterday \u00B7 1 open" button.', target: 'btn-yesterday', setup: () => plain(), wait: 'yd-on', ok: 'The whole page switches to yesterday. The button reads "Yesterday \u00B7 2 open" when two habits of yesterday are still open, and just "Yesterday" in grey when nothing is open.' },
+    { kind: 'look', head: 'The purple band', text: 'A purple band says "Filling in yesterday" with the date and how many are still open, and a white "Back to today" button leaves early. The cards get a thin purple outline. Now every tap, part, swipe and note works on yesterday. The fasting card shows a plus and RECORD instead of START.', target: 'yd-band', setup: () => set({ yd: true }) },
+    { kind: 'try', head: 'Tick yesterday', text: 'Workout is the last open habit of yesterday. Tap its round circle.', target: 'check-work', setup: () => set({ yd: true }), wait: 'yd-done', ok: 'A bar says "Yesterday marked done". Nothing of yesterday is left open, so you are back on today by itself and a note says "Yesterday is complete". Days filled in afterwards never celebrate.' },
+    { kind: 'look', head: 'A habit\u2019s page', text: 'Tap a habit\u2019s name and its page opens; "Back" at the top left goes back. At the top: the icon, the name and "Daily habit", and a pencil "Edit" on the right. Then the month calendar: filled = done, dashed outline = skip day, pale = not done, faint = still to come. The "Note" button turns on note mode: tap a day to write a short note. Below it a pixel grid for the year with a Poster button. At the bottom: "Archive habit" and, in red, "Delete habit".', target: 'cal', setup: () => detailOf('med') },
     { kind: 'try', head: 'Fix a day', text: 'Sunday the 22nd was missed. Tap the 22 in the calendar.', target: 'day-22', setup: () => detailOf('med'), wait: 'day-cycle', when: d => d === 22, ok: 'It is now done. Tap it again and it becomes a skip day, once more and it is empty. The streak follows at once.' },
-    { kind: 'try', head: 'Notes', text: 'Tap the "Note" button above the calendar.', target: 'cal-note', setup: () => detailOf('med'), wait: 'note-mode', when: d => d === true, ok: 'The line under the calendar says "Note mode: tap a day to write or edit its note." Days with a note get a small dot, and when today has one, a small dot in the habit\u2019s colour appears next to the name on its card.' },
     { kind: 'try', head: 'A holiday', text: 'Away for the weekend? Tap "Skip several days (vacation)\u2026", then press "Mark skip days".', target: 'skip-range-btn', setup: () => detailOf('med'), wait: 'range-saved', on: { 'range-open': 'sheet-save' }, ok: 'The 28th to the 30th become dashed skip days, and a bar says "3 days skipped for 4 habits" (the switch "Apply to all habits" was on). Days already done stay done, and Undo takes back exactly the days it added.' },
-    { kind: 'check', head: 'Quick check', text: 'What does a skip day do to a streak?', answers: ['It neither breaks nor extends it', 'It breaks the streak', 'It adds one day to the streak'], right: 0, ok: 'Right. It is an excused day, and it also leaves the completion count.' }
+    { kind: 'check', head: 'Quick check', text: 'What does a skip day do to a streak?', answers: ['It neither breaks nor extends it', 'It breaks the streak', 'It adds one day to the streak'], right: 0, ok: 'Right. It is an excused day, and it also leaves the completion count.' },
   ] },
   { title: 'Adding and changing habits', icon: 'plus', steps: [
     { kind: 'try', head: 'Add a habit', text: 'Tap "Add" in the floating bar.', target: 'btn-add', setup: () => plain(), wait: 'add-open', ok: 'The "New habit" sheet opens. Its top is a live preview of the card exactly as it will look on Today.' },
-    { kind: 'try', head: 'Name it', text: 'Type "Stretch" in the Name field.', target: 'f-name', setup: () => set({ sheet: 'add' }, s => { s.form = { name: '', type: 'daily', target: 3, color: 4, icon: 'meditate' }; }), wait: 'name', robot: { type: 'type', value: 'Stretch' }, ok: 'The preview follows as you type. Under Name: a | in the name makes parts, like Morning | Evening. Below come Icon, Colour and Type. Cancel and Save sit at the bottom; on a Mac Escape is Cancel.' },
+    { kind: 'try', head: 'Name it', text: 'Type "Stretch" in the Name field.', target: 'f-name', setup: () => set({ sheet: 'add' }, s => { s.form = { name: '', type: 'daily', target: 3, color: 4, icon: 'meditate' }; }), wait: 'name', robot: { type: 'type', value: 'Stretch' }, ok: 'The preview follows as you type. Under Name: a | in the name makes parts, like Morning | Evening. Below come Icon (you can search it in English or German), Colour and Type. Cancel and Save sit at the bottom; on a Mac Escape is Cancel.' },
     { kind: 'try', head: 'Pick a type', text: 'Tap "Weekly target".', target: 'type-weekly', setup: () => set({ sheet: 'add' }, s => { s.form = { name: 'Stretch', type: 'daily', target: 3, color: 4, icon: 'meditate' }; }), wait: 'type', when: d => d === 'weekly', ok: '"Times per week" appears, with 3 chosen, and "On which days?" goes away (that one is for daily habits). Start / Stop is the third type, for timers such as fasting.' },
     { kind: 'try', head: 'Save', text: 'Press "Save".', target: 'sheet-save', setup: () => set({ sheet: 'add' }, s => { s.form = { name: 'Stretch', type: 'weekly', target: 3, color: 4, icon: 'meditate' }; }), wait: 'habit-saved', ok: 'The new card is at the bottom of Today, reading 0/3 this week. A new habit takes the next colour in turn (here red); you can pick another colour before saving.' },
     { kind: 'look', head: 'Change, reorder, archive', text: 'The pencil "Edit" on a habit\u2019s page changes it later. A daily habit can become a weekly target and back, and every day you ticked stays. To reorder, press and hold a card (not the round button) and drag it onto another card: a blue outline shows where it will land. Settings also has "Reorder habits" with drag handles, Layout (List or Grid) and Theme. "Archive habit" hides a habit but keeps its history; Delete is for good.', target: 'card-work', setup: () => set({ dropOn: 'work' }) },
-    { kind: 'check', head: 'Quick check', text: 'You change Meditate from a daily check to a weekly target. What happens to the days you ticked?', answers: ['They all stay', 'They are erased', 'Only the current week stays'], right: 0, ok: 'Right. Both kinds record one mark per day and only read it differently. A Start / Stop habit cannot change its type.' }
+    { kind: 'check', head: 'Quick check', text: 'You change Meditate from a daily check to a weekly target. What happens to the days you ticked?', answers: ['They all stay', 'They are erased', 'Only the current week stays'], right: 0, ok: 'Right. Both kinds record one mark per day and only read it differently. A Start / Stop habit cannot change its type.' },
   ] },
   { title: 'Stats and the look back', icon: 'chart', steps: [
     { kind: 'try', head: 'Open Stats', text: 'Tap "Stats" in the floating bar.', target: 'btn-stats', setup: () => plain(), wait: 'stats-open', ok: 'Stats opens, headed "All habits at a glance".' },
     { kind: 'look', head: 'A card per habit', text: 'Each habit shows four figures: streak, best, this month and last month (a percentage, or times for a weekly target), and its last 30 days as small squares, oldest on the left, today on the right. When your streak is within 3 days (1 week for weekly habits) of your best, a line says "2 days to your record". At the bottom, Achievements lists the streak milestones you have earned. The fasting habit also gets a rhythm card.', target: 'stats-card-med', setup: () => set({ stack: ['stats'] }) },
-    { kind: 'try', head: 'The weekly look back', text: 'Tap "Last week\u2019s analysis".', target: 'btn-notes', setup: () => set({ stack: ['stats'] }), wait: 'lastweek-open', ok: 'The same page opens from the Last week button on Today.' },
     { kind: 'look', head: 'A week in words', text: 'It starts with a chart of habits completed each day, naming the best day. Then "The week in words", two or three short paragraphs, with buttons to send them as text or as a picture. Further down come your aspirations (one sentence about who you are becoming, answered each week by how many of its habits ran), "How it went", "What to try next week" and "Something new?" with habit ideas. Nothing is added until you press "Add this habit".', target: 'lw-words', setup: () => set({ stack: ['lastweek'] }) },
-    { kind: 'check', head: 'Quick check', text: 'Where do the written notes in Last week come from?', answers: ['Plain arithmetic on your own data, on your devices', 'An online assistant that reads your habits', 'Other people\u2019s habits'], right: 0, ok: 'Right. Nothing is sent anywhere, and every note names the figure it came from.' }
+    { kind: 'check', head: 'Quick check', text: 'Where do the written notes in Last week come from?', answers: ['Plain arithmetic on your own data, on your devices', 'An online assistant that reads your habits', 'Other people\u2019s habits'], right: 0, ok: 'Right. Nothing is sent anywhere, and every note names the figure it came from.' },
   ] },
-  { title: 'Siri, the icon and the reminder', icon: 'bell', steps: [
-    { kind: 'try', head: 'Press and hold the icon', text: 'This is a pretend Home Screen. Press and hold the Tracking icon (on a Mac, right-click it), then tap "Start Fasting".', target: 'app-icon', setup: () => set({ home: true }), wait: 'quick-start', robot: { type: 'rclick' }, on: { 'icon-menu': 'quick-start' }, ok: 'The fast starts at once. The next time you hold the icon it says "Stop Fasting" with "Since 20:13" and a small fork and knife; with no fast running it shows a small moon and "Start Fasting". It always acts on your first fasting habit.' },
+  { title: 'Menu, other apps and reminders', icon: 'bell', steps: [
+    { kind: 'try', head: 'Press and hold the icon', text: 'This is a pretend Home Screen. Press and hold the Tracking icon (on a Mac, right-click it), then tap "Start Fasting".', target: 'app-icon', setup: () => set({ home: true }), wait: 'quick-start', robot: { type: 'rclick' }, on: { 'icon-menu': 'quick-start' }, ok: 'The fast starts at once. The menu has four entries here: Start Fasting, "Next: Meditate" (the next habit still open, with how many are left), "Fill in Yesterday" (it opens Today on yesterday) and Last Week. iOS shows at most four, so with a fasting habit Add Habit is left out. The next time you hold the icon the first entry says "Stop Fasting" with "Since 20:13" and a small fork and knife; with no fast running it shows a small moon and "Start Fasting". It always acts on your first fasting habit.' },
     { kind: 'look', head: 'Siri and Shortcuts', text: 'Nothing to set up: say "Hey Siri, start fasting in Tracking" or "stop fasting in Tracking". Siri changes your data directly and answers out loud, without opening the app. "Start a fast in Tracking" and "End my fast in Tracking" work too. In the Shortcuts app, Start Fasting and Stop Fasting appear by themselves. If Siri says "Open Tracking once, then try again", open the app one time.', target: 'siri', setup: () => set({ home: true, siri: true }) },
+    { kind: 'look', head: 'Back to Walk Through', text: 'When AMS Walk Through opens Tracking, a small full-colour button "Back to Walk Through" shows at the top of Today for 10 minutes (iPhone and iPad). A tap takes you back, and Walk Through ticks the step it was waiting for. On the Mac it never shows.', target: 'walk-back', setup: () => set({ walk: 'back' }) },
+    { kind: 'try', head: 'Going back by itself', text: 'Tick the last open habit and the button counts down: "Back to Walk Through in 3". Tap "Stay" beside it.', target: 'walk-stay', setup: () => set({ walk: 'count' }), wait: 'walk-stay', ok: 'The count stops and you stay in Tracking; the button stays as it was. Without Stay it goes back after 3, 2, 1. If Walk Through does not open, a note says "Walk Through didn\u2019t open" and the button stays.' },
     { kind: 'try', head: 'Open Settings', text: 'Tap "Settings" in the floating bar.', target: 'btn-settings', setup: () => plain(), wait: 'settings-open', ok: 'Settings opens as a sheet, with "Done" at the top right.' },
-    { kind: 'try', head: 'The daily reminder', text: 'Under "On this device" switch "Daily reminder" on.', target: 'reminder-toggle', setup: () => set({ sheet: 'settings' }), wait: 'reminder-on', when: d => d === true, ok: 'The line under it says "Every day at 20:00 \u2014 also when the app is closed." The phone plans the next 30 days itself, at that hour, naming what is still open, for example "2 still open: Intermittent Fasting, Reading". No server is involved.' },
-    { kind: 'look', head: 'The count on the icon', text: 'The app icon can show how many scheduled habits are still open today. It is off until you switch it on here ("Show the count on the app icon"), and it needs the same permission as the reminder. On the Mac the number is on the Dock icon. The reminder and the count are set on each device on its own: your phone may remind you at 20:00 and the Mac not at all.', target: 'row-badge', setup: () => set({ sheet: 'settings' }) },
-    { kind: 'check', head: 'Quick check', text: 'You switch the daily reminder on, on your iPhone. Does your Mac remind you too?', answers: ['No, the reminder is set on each device on its own', 'Yes, iCloud carries it over', 'Only on weekdays'], right: 0, ok: 'Right. Habits and ticks are shared through iCloud; the reminder and the icon number are not.' }
+    { kind: 'try', head: 'The daily reminder', text: 'Under "On this device" switch "Daily reminder" on.', target: 'reminder-toggle', setup: () => set({ sheet: 'settings' }), wait: 'reminder-on', when: d => d === true, ok: 'The line under it says "Every day at 20:00 when something is still open \u2014 also when the app is closed." The phone plans the next 30 days itself, at that hour, naming what is still open, for example "2 still open: Intermittent Fasting, Reading". No server is involved.' },
+    { kind: 'look', head: 'Morning check and the count', text: 'Under the reminder, "Morning check" has a switch and a time (08:00 to begin with). It sends a note only when yesterday still has something open; a tap on it opens Today on yesterday. It is off until you switch it on. "Show the count on the app icon" is off until you switch it on too, and on the Mac the number is on the Dock icon.', target: 'row-morning', setup: () => set({ sheet: 'settings' }) },
+    { kind: 'check', head: 'Quick check', text: 'You switch the daily reminder on, on your iPhone. Does your Mac remind you too?', answers: ['No, the reminder is set on each device on its own', 'Yes, iCloud carries it over', 'Only on weekdays'], right: 0, ok: 'Right. Habits and ticks are shared through iCloud; the reminder and the icon number are not.' },
   ] },
-  { title: 'iCloud, backups and signs', icon: 'cloud', steps: [
-    { kind: 'look', head: 'One file in iCloud', text: 'Settings starts with iCloud. All habits live in one file in iCloud Drive that every device reads and writes. Changes are merged habit by habit: different habits changed on two devices both stay; if both changed the same one, the newest change wins. "State" says "Up to date" in green, or turns amber when iCloud is not in step. Turn on iCloud Drive for Tracking on every device.', target: 'grp-icloud', setup: () => set({ sheet: 'settings' }) },
-    { kind: 'try', head: 'Safety copies', text: 'Tap "Safety copies".', target: 'row-copies', setup: () => set({ sheet: 'settings' }), wait: 'copies-open', ok: 'A copy is made by itself every day and the last 30 are kept, each one read back and checked. Tap one to see how many habits it holds and put it back; your data now is saved as a copy first. A file the app cannot read is never written over, it is parked here.' },
+  { title: 'iCloud, backups, guide and signs', icon: 'cloud', steps: [
+    { kind: 'look', head: 'One file in iCloud', text: 'Settings starts with iCloud. All habits live in one file in iCloud Drive that every device reads and writes. Changes are merged habit by habit: different habits changed on two devices both stay; if both changed the same one, the newest change wins. "State" says "Up to date" in green, or turns amber when iCloud is not in step. A safety copy is made each day and the last 30 are kept ("Safety copies"); a file the app cannot read is never written over. Turn on iCloud Drive for Tracking on every device.', target: 'grp-icloud', setup: () => set({ sheet: 'settings' }) },
     { kind: 'try', head: 'Import a backup', text: 'Press "Import backup" and choose "Tracking backup 2026-11-20.json". Then answer the question with "Cancel".', target: 'row-import', setup: () => set({ sheet: 'settings' }), wait: 'import-answer', on: { 'picker-open': 'file-good', 'file': 'alert-cancel' }, ok: 'The app asks first: "Replace current data with this backup (4 habits)?", and says a copy of your data now is saved first. A backup from the Safari web app has the same shape and imports the same way. A file that is not a Tracking backup says "Not an AMS Tracking backup".' },
-    { kind: 'try', head: 'How it works', text: 'Tap "How it works".', target: 'row-guide', setup: () => set({ sheet: 'settings' }), wait: 'guide-open', ok: 'The guide to the whole app, in topics you open one at a time. "What\u2019s new" below it lists every version, newest first.' },
-    { kind: 'try', head: 'Signs in this app', text: 'The last topic explains every mark and colour. Tap "Signs in this app".', target: 'signs', setup: () => set({ sheet: 'settings', spage: 'guide' }), wait: 'signs-open', ok: 'It opens in place.' },
-    { kind: 'look', head: 'Marks that mean one thing', text: 'A mark or a colour means the same thing everywhere. A ring around the fasting button: red, yellow, green. A dashed outline: a skip day. A small dot next to a name: today has a note. Amber text: something needs a look. Red text: it removes something for good. Blue: buttons and links; a habit\u2019s own colour always means that habit.', target: 'sign-rows', setup: () => set({ sheet: 'settings', spage: 'guide', signs: true }) },
-    { kind: 'check', head: 'Quick check', text: 'Under the fasting card amber words say "still fasting? tap timer to fix". What does amber mean in this app?', answers: ['Something is out of date or needs a look', 'The habit is done', 'A new version is ready'], right: 0, ok: 'Right. The same amber shows when iCloud is not in step.' }
-  ] }
+    { kind: 'try', head: 'How it works', text: 'Tap "How it works".', target: 'row-guide', setup: () => set({ sheet: 'settings' }), wait: 'guide-open', ok: 'The guide to the whole app: a Course line first, then one card for each part of the app, each with a picture of the real screen and a few short lines. "What\u2019s new" below it lists every version, newest first.' },
+    { kind: 'try', head: 'A picture, bigger', text: 'In the Today part, tap the picture.', target: 'guide-pic', setup: () => set({ sheet: 'settings', spage: 'guide' }), wait: 'pic-open', ok: 'It opens bigger, with its lines. The numbered circles match the numbers of the lines. Done closes it (on the Mac Escape does too); on the iPhone you can pinch or double-tap to go closer.' },
+    { kind: 'try', head: 'Signs in this app', text: 'At the end of the guide is "Signs in this app". Tap it.', target: 'signs', setup: () => set({ sheet: 'settings', spage: 'guide' }), wait: 'signs-open', ok: 'It opens in place.' },
+    { kind: 'look', head: 'Marks that mean one thing', text: 'There are 36 signs in eight groups, from Today to This guide. A mark or a colour means the same thing everywhere. A purple band, outline and button: yesterday. A ring around the fasting button: red, yellow, green. A dashed outline: a skip day. A small dot next to a name: today has a note. Amber text: something needs a look. Red text: it removes something for good. Blue: buttons and links; a habit\u2019s own colour always means that habit.', target: 'sign-rows', setup: () => set({ sheet: 'settings', spage: 'guide', signs: true }) },
+    { kind: 'check', head: 'Quick check', text: 'Under the fasting card amber words say "still fasting? tap timer to fix". What does amber mean in this app?', answers: ['Something is out of date or needs a look', 'The habit is done', 'A new version is ready'], right: 0, ok: 'Right. The same amber shows when iCloud is not in step.' },
+  ] },
 ];
 
 /* ---------- Tour engine (reusable) ---------- */
@@ -906,7 +1048,7 @@ function markTarget(t) {
   // If the thing to tap is out of sight (a stray tap closed a page), point at the way back to it.
   const first = LESSONS[ci] && LESSONS[ci].steps[si] && LESSONS[ci].steps[si].target;
   const el = q(curTarget) || (first && first !== curTarget ? q(first) : null)
-    || (S.alert ? q('alert-cancel') : S.sheet === 'settings' && S.spage ? q('page-back') : S.sheet ? q('sheet-cancel') : S.stack.length ? q('page-back') : null);
+    || (S.alert ? q('alert-cancel') : S.viewer ? q('viewer-done') : S.sheet === 'settings' && S.spage ? q('page-back') : S.sheet ? q('sheet-cancel') : S.stack.length ? q('page-back') : null);
   if (el) {
     el.classList.add('target');
     const sc = el.closest('.tk-scr');
@@ -917,11 +1059,11 @@ function markTarget(t) {
 function renderRail() {
   const total = LESSONS.reduce((n, l) => n + l.steps.length, 0);
   const before = LESSONS.slice(0, ci).reduce((n, l) => n + l.steps.length, 0) + si;
-  document.getElementById('rail').innerHTML = `<div class="brand"><span class="logo">${icon('grid')}</span><div><h1>Tracking Tour</h1><small>Written for AMS Tracking 2.0</small></div></div>
+  document.getElementById('rail').innerHTML = `<div class="brand"><span class="logo">${icon('grid')}</span><div><h1>Tracking Tour</h1><small>Written for AMS Tracking 2.6 (31)</small></div></div>
     ${LESSONS.map((l, i) => `<button class="chap ${i === ci ? 'cur' : ''} ${doneChapters.has(i) ? 'done' : ''}" data-ch="${i}">${icon(l.icon)}<span>${l.title}</span><span class="n">${doneChapters.has(i) ? '\u2713' : l.steps.length + ' steps'}</span></button>`).join('')}
     <button class="chap ${ci === LESSONS.length ? 'cur' : ''}" data-ch="${LESSONS.length}">${icon('phone')}<span>Now on your iPhone</span></button>
     <div class="bar"><i style="width:${Math.round(100 * Math.min(before, total) / total)}%"></i></div>
-    <p class="railnote">Practice copy, nothing changes in your real app. Based on AMS Tracking 2.0 (build 24).</p>`;
+    <p class="railnote">Practice copy, nothing changes in your real app. Based on AMS Tracking 2.6 (build 31).</p>`;
 }
 document.getElementById('rail').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) goChapter(+b.dataset.ch); });
 
@@ -968,12 +1110,12 @@ function renderFinish() {
   const fin = document.getElementById('finish'); fin.hidden = false;
   clearTimers(); S = START(); curTarget = null; renderStage();
   const items = ['Open Tracking on your iPhone. Today has no header. Tap the big circle of a habit, then tap it again to undo. Swipe a card right (done) and left (skip), and read the bar that appears.',
-    'Press and hold the big circle of a habit you forgot yesterday. Read the bar: "Yesterday marked done". Then tap a part\u2019s word on a habit with parts, such as Walk | Read | Write.',
+    'Tap the purple "Yesterday" button at the top of Today. Read the purple band, tick a habit and read the bar. Then press and hold the big circle of a habit and read "Yesterday marked done". Tap a part\u2019s word on a habit with parts, such as Walk | Read | Write.',
     'On the fasting card tap the round button and look at the ring. Tap the running time and look at Started, then press Cancel. Tap the middle of the card and find "Fasting stages".',
     'Open a habit\u2019s page. Tap a missed day to cycle it, tap Note, and look at "Skip several days (vacation)\u2026" (press Cancel).',
     'Tap Add, give it a name, choose Weekly target and press Save. Then open Stats and "Last week\u2019s analysis".',
-    'Press and hold the Tracking icon on the Home Screen and look for Start Fasting or Stop Fasting. Say "Hey Siri, start fasting in Tracking". In Settings switch on the Daily reminder.',
-    'In Settings check that State says "Up to date" under iCloud, open Safety copies, then open How it works and Signs in this app.'];
+    'Press and hold the Tracking icon on the Home Screen and read the entries: Start or Stop Fasting, Next, Fill in Yesterday, Last Week. Say "Hey Siri, start fasting in Tracking". In Settings look at the Daily reminder and the Morning check.',
+    'In Settings check that State says "Up to date" under iCloud, open Safety copies, then open How it works, tap a picture to see it bigger, and open Signs in this app.'];
   let ticks = JSON.parse(store.get('trackingtour-real') || '[]');
   fin.innerHTML = `<h3>Now on your iPhone</h3><p style="margin:0 0 8px;color:var(--muted)">Everything here is a practice copy. Nothing changes on your iPhone, iPad or Mac. Now try the same things in the real app.</p>${items.map((t, i) => `<label><input type="checkbox" id="real-${i}" ${ticks.includes(i) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn main-b" id="again">Start the tour again</button></div>`;
@@ -987,6 +1129,7 @@ new ResizeObserver(fit).observe(document.getElementById('stagebox'));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (S.alert) { S.alert = null; renderStage(); return; }
+    if (S.viewer) { S.viewer = false; renderStage(); return; }
     if (S.sheet) { S.sheet = S.sheet === 'picker' ? 'settings' : null; if (S.sheet !== 'settings') S.spage = null; renderStage(); return; }
   }
   if (e.key === 'Enter' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') { const n = document.getElementById('next'); if (n && !n.disabled && document.activeElement !== n) n.click(); }
