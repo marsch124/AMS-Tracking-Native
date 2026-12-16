@@ -11,7 +11,7 @@ struct Release: Identifiable {
 }
 
 struct WhatsNewScreen: View {
-    @State private var open: Set<String> = ["2.6"]
+    @State private var open: Set<String> = ["2.7"]
 
     var body: some View {
         Page(id: "screen-whatsnew") {
@@ -24,7 +24,7 @@ struct WhatsNewScreen: View {
                         }
                     } label: {
                         HStack(spacing: 8) {
-                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.6" ? Ink.accent : Ink.text)
+                            Text("Version \(r.version)").font(.headline.weight(.heavy)).foregroundStyle(r.version == "2.7" ? Ink.accent : Ink.text)
                             Text(r.date).font(.footnote.weight(.medium)).foregroundStyle(Ink.dim)
                             Spacer(minLength: 0)
                             Text(open.contains(r.version) ? "Hide" : "Show").font(.footnote.weight(.semibold)).foregroundStyle(Ink.accent)
@@ -53,7 +53,20 @@ struct WhatsNewScreen: View {
 }
 
 enum Releases {
-    static let all: [Release] = [native26, native25, native24, native232, native231, native23, native22, native21, native] + web
+    static let all: [Release] = [native27, native26, native25, native24, native232, native231, native23, native22, native21, native] + web
+
+    static let native27 = Release(version: "2.7", date: "16 Dec 2026",
+        tagline: "New: a No complaining habit that ticks itself from AMS Stop Complaining.",
+        bullets: [
+        "New: Settings › From other apps › “Add the No complaining habit”. Before: there was no way to see Stop Complaining's free days in Tracking. Now: one tap makes the habit, and it is ticked for you.",
+        "How it ticks: each time Tracking opens, it reads the count Stop Complaining leaves in Walk Through's iCloud folder (like “7 of 21”) and ticks each complaint-free day it has not ticked yet — also the days of a run that began before you added the habit.",
+        "A day is ticked once it is over: yesterday's tick comes the next morning, after Stop Complaining has been opened.",
+        "Never taken away: a complaint does not untick earlier days, a skip mark stays, and a day you untick by hand stays unticked.",
+        "New: the habit's page says “Ticks itself from AMS Stop Complaining” with the count and when it was read. Settings shows the same, plus “Read Stop Complaining now”.",
+        "Never silent: if iCloud is off, the count is not there yet, or the file cannot be read, Settings and the habit's page say so in amber.",
+        "How it works: new part “No complaining, from AMS Stop Complaining”. Signs: before 36, now 37 — new: the line “Ticks itself from AMS Stop Complaining”; amber text now also covers an unread count.",
+        "Nothing else changed: your habits, ticks and settings are exactly as they were.",
+        ])
 
     static let native26 = Release(version: "2.6", date: "15 Dec 2026",
         tagline: "How it works is now pictures of the real screens with short lines, read in a minute.",

@@ -132,6 +132,7 @@ struct RootView: View {
             if p == .active {
                 store.syncNow(); applyPendingQuickAction()
                 nav.walkBack = WalkLinks.showsBack(openedAt: WalkLinks.openedAt)
+                ComplaintsLink.refresh(store)   // 2.7: No complaining ticks itself
             }
             if p == .background {
                 nav.yesterday = false

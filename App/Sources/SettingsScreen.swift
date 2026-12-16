@@ -21,6 +21,7 @@ struct SettingsScreen: View {
             yourData
             reminder
             habits
+            otherApps
             guides
             Text("Version \(AppInfo.version) (\(AppInfo.build))")
                 .font(.footnote).foregroundStyle(Ink.dim).frame(maxWidth: .infinity)
@@ -198,6 +199,28 @@ struct SettingsScreen: View {
                 nav.open(.lastWeek)
             } label: { RowLabel(icon: "export", title: "Send last week's report", chevron: true) }
                 .buttonStyle(.plain).accessibilityIdentifier("btn-week-report")
+        }
+    }
+
+    // MARK: From other apps (2.7)
+
+    private var otherApps: some View {
+        SettingsGroup(title: "From other apps", footer: "No complaining ticks itself the morning after each complaint-free day, from AMS Stop Complaining.") {
+            if let h = store.data.habits.first(where: { !$0.isRemoved && ComplaintsLink.isLinked($0) }) {
+                RowLabel(icon: "chat", title: h.name, detail: store.complaints.line,
+                         detailColor: store.complaints.isProblem ? Ink.stale : Ink.dim)
+                    .accessibilityIdentifier("complaints-status")
+                RowDivider()
+                Button { ComplaintsLink.refresh(store) } label: { RowLabel(icon: "import", title: "Read Stop Complaining now") }
+                    .buttonStyle(.plain).accessibilityIdentifier("btn-complaints-read")
+            } else {
+                Button {
+                    store.add(ComplaintsLink.newHabit())
+                    ComplaintsLink.refresh(store)
+                    store.showToast("No complaining added")
+                } label: { RowLabel(icon: "plus", title: "Add the No complaining habit", tint: Ink.accent) }
+                    .buttonStyle(.plain).accessibilityIdentifier("btn-complaints-add")
+            }
         }
     }
 

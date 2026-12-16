@@ -1,0 +1,10 @@
+Tracking 2.7: a No complaining habit that ticks itself from AMS Stop Complaining.
+
+Please try these (iPhone first):
+
+1. Open AMS Stop Complaining once, so it writes today's count.
+2. In Tracking: Settings > From other apps > Add the No complaining habit.
+3. The habit appears. Its page says "Ticks itself from AMS Stop Complaining" with the count and when it was read.
+4. Tomorrow morning: open Stop Complaining, then Tracking. Yesterday should be ticked, with a short note at the bottom.
+5. Turn iCloud off or open Tracking before Stop Complaining ever ran: Settings and the habit page say why in amber, nothing is ticked.
+6. Untick a ticked day by hand: it stays unticked after reopening.

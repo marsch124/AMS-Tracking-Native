@@ -12,6 +12,8 @@ final class Store: ObservableObject {
     @Published var device: DeviceSettings { didSet { if device != oldValue { device.save(to: defaults); effects() } } }
     @Published var toast: Toast?
     @Published var celebration: Celebration?
+    /// 2.7: what the last reading of Stop Complaining's count said.
+    @Published var complaints: ComplaintsLink.Status = .notRead
     @Published private(set) var cloudState = ""
     @Published private(set) var syncPlace = "This device"
     @Published private(set) var lastSynced: Date?

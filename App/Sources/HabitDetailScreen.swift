@@ -15,6 +15,11 @@ struct HabitDetailScreen: View {
         Page(id: "screen-detail") {
             if let h = store.data.habit(habitID) {
                 PageTitle(title: h.name, subtitle: subtitle(h), icon: h.icon, iconColor: Color(hex: h.color))
+                if ComplaintsLink.isLinked(h) {
+                    Text("Ticks itself from AMS Stop Complaining · " + store.complaints.line)
+                        .font(.footnote).foregroundStyle(store.complaints.isProblem ? Ink.stale : Ink.dim)
+                        .accessibilityIdentifier("complaints-line")
+                }
                 CalendarCard(habit: h, daySheet: $daySheet)
                 if h.type == .timer {
                     StagesCard(habit: h)

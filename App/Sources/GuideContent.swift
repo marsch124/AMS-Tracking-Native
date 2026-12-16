@@ -173,5 +173,12 @@ enum GuideContent {
             .plain("Tick the last open habit and it counts down 3, 2, 1 and goes back by itself; Stay stops it."),
             .plain("Walk Through's Habits tile shows your count, like “4 of 6” (iPhone and iPad)."),
         ]),
+        GuideSection(id: "complaints", title: "No complaining, from AMS Stop Complaining", hue: GuideHue.habits, lines: [
+            .plain("Settings › From other apps › Add the No complaining habit makes the habit once."),
+            .plain("Each time Tracking opens, it reads Stop Complaining's count and ticks every complaint-free day it has not ticked yet."),
+            .plain("A day counts once it is over, so yesterday is ticked the next morning, never today."),
+            .plain("A complaint never unticks a day, and a day you untick by hand stays unticked."),
+            .plain("If the count cannot be read, Settings and the habit's page say why, in amber."),
+        ]),
     ]
 }
